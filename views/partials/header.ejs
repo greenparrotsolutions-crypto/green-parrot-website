@@ -1,37 +1,113 @@
 <!-- views/partials/header.ejs -->
 <link rel="stylesheet" href="/css/site.css">
 
-<!-- LOADING SCREEN (homepage only) -->
+<!-- LOADING SCREEN (homepage only): a parrot flies in and lands on a branch -->
 <style>
-  #gpLoader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#06120c;color:#f5fff8;
-    font-family:"DM Sans",system-ui,sans-serif;transition:transform .95s cubic-bezier(.76,0,.24,1)}
+  #gpLoader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;color:#f5fff8;font-family:"DM Sans",system-ui,sans-serif;
+    min-height:100vh;min-height:100dvh;touch-action:none;overscroll-behavior:contain;
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+    background:radial-gradient(60vmax 60vmax at 50% 40%,rgba(41,229,140,.14),transparent 60%),#06120c;
+    transition:transform .95s cubic-bezier(.76,0,.24,1)}
   #gpLoader.done{transform:translateY(-100%)}
-  #gpLoader .ld{width:min(340px,76vw);text-align:center}
-  #gpLoader .ring{position:relative;width:104px;height:104px;margin:0 auto 30px;display:grid;place-items:center}
-  #gpLoader .ring img{width:58px;height:auto;animation:ldBob 2.4s ease-in-out infinite}
-  #gpLoader .ring::before,#gpLoader .ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #29e58c;opacity:0;animation:ldRing 2.4s ease-out infinite}
-  #gpLoader .ring::after{animation-delay:1.2s}
-  #gpLoader .bar{height:3px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
-  #gpLoader .bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#b9ff72,#29e58c)}
-  #gpLoader .row{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#a1b5a7}
-  #gpLoader .row b{font-weight:700;color:#29e58c;font-variant-numeric:tabular-nums}
-  @keyframes ldBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  @keyframes ldRing{0%{transform:scale(.45);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+  #gpLoader .ld{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+  #gpLoader .stage{position:relative;width:240px;height:170px;margin-bottom:14px}
+  #gpLoader .stage svg{position:absolute;overflow:visible}
+  #gpLoader .branch{left:0;top:0;width:240px;height:170px}
+  #gpLoader .branch .limb{fill:none;stroke:#8b5e3c;stroke-width:7;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:ldDraw .8s ease-out .1s forwards}
+  #gpLoader .branch .leaf{fill:#29e58c;transform-box:fill-box;transform-origin:0 100%;transform:scale(0);animation:ldLeaf .5s cubic-bezier(.34,1.56,.64,1) forwards}
+  #gpLoader .bird{left:60px;top:31px;width:120px;height:140px;animation:ldFly 1.8s cubic-bezier(.3,.6,.3,1) both}
+  #gpLoader .wing{transform-box:fill-box;transform-origin:95% 5%;
+    animation:ldFlap .15s ease-in-out 0s 11 alternate,ldFold .3s ease-out 1.65s backwards}
+  #gpLoader .lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:ldBlink 3.6s ease-in-out 2.2s infinite}
+  #gpLoader .head{transform-box:fill-box;transform-origin:50% 100%;animation:ldTilt .9s ease-in-out 2s both}
+  #gpLoader .word{font-family:"Manrope","DM Sans",sans-serif;font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;white-space:nowrap}
+  #gpLoader .word i{display:inline-block;font-style:normal;opacity:0;transform:translateY(22px);
+    animation:ldLetter .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1.5s + var(--k) * .045s)}
+  #gpLoader .sub{margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.55em;padding-left:.55em;color:#29e58c;opacity:0;animation:ldFade .7s ease 2.15s forwards}
+  #gpLoader .tag{margin-top:16px;font-size:14px;color:#a1b5a7;opacity:0;animation:ldFade .7s ease 2.35s forwards}
+  #gpLoader .bar{margin-top:24px;width:min(220px,60vw);height:3px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+  #gpLoader .bar i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#b9ff72,#29e58c)}
+  #gpLoader .pct{margin-top:10px;font-size:13px;font-weight:700;color:#29e58c;font-variant-numeric:tabular-nums}
+  @keyframes ldDraw{to{stroke-dashoffset:0}}
+  @keyframes ldLeaf{to{transform:scale(1)}}
+  @keyframes ldFly{
+    0%{opacity:0;transform:translate(-340px,-110px) rotate(-14deg)}
+    8%{opacity:1}
+    55%{transform:translate(-70px,-46px) rotate(-6deg)}
+    80%{transform:translate(14px,-16px) rotate(6deg)}
+    92%{transform:translate(0,0) rotate(0) scale(1.04,.93)}
+    100%{opacity:1;transform:none}}
+  @keyframes ldFlap{from{transform:rotate(100deg)}to{transform:rotate(-10deg)}}
+  @keyframes ldFold{from{transform:rotate(-10deg)}to{transform:rotate(0)}}
+  @keyframes ldBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+  @keyframes ldTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+  @keyframes ldLetter{to{opacity:1;transform:none}}
+  @keyframes ldFade{to{opacity:1}}
+  @media(max-width:480px){
+    #gpLoader .stage{transform:scale(.82);margin:-15px 0 -1px}
+    #gpLoader .word{font-size:clamp(26px,8.6vw,34px);letter-spacing:-1px}
+    #gpLoader .sub{font-size:11px;letter-spacing:.42em;padding-left:.42em}
+    #gpLoader .tag{font-size:13px;margin-top:12px}
+  }
+  @media(max-height:520px){
+    #gpLoader .stage{transform:scale(.6);margin:-34px 0 -14px}
+    #gpLoader .word{font-size:26px}
+    #gpLoader .tag{display:none}
+    #gpLoader .bar{margin-top:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #gpLoader *,#gpLoader *::before,#gpLoader *::after{animation:none!important}
+    #gpLoader .word i,#gpLoader .sub,#gpLoader .tag{opacity:1;transform:none}
+    #gpLoader .branch .limb{stroke-dashoffset:0}
+    #gpLoader .branch .leaf{transform:none}
+  }
 </style>
 <div id="gpLoader" aria-hidden="true">
   <div class="ld">
-    <div class="ring"><img src="/images/logo/logo.png" alt=""></div>
+    <div class="stage">
+      <svg class="branch" viewBox="0 0 240 170">
+        <path class="limb" d="M10 138 Q120 126 232 134"/>
+        <path class="leaf" d="M214 131 q14 -17 26 -4 q-12 13 -26 4z" style="animation-delay:.7s"/>
+        <path class="leaf" d="M30 137 q-12 -15 -22 -2 q10 11 22 2z" style="animation-delay:.85s"/>
+      </svg>
+      <svg class="bird" viewBox="-60 -100 120 140">
+        <path d="M-4 -26 Q-24 10 -16 40 Q-2 24 6 -22 Z" fill="#168a43"/>
+        <path d="M-3 -5 V0 M5 -5 V0" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="0" cy="-34" rx="19" ry="31" fill="#29c765"/>
+        <ellipse cx="5" cy="-30" rx="11" ry="22" fill="#8ae9a6"/>
+        <path class="wing" d="M-2 -52 Q-36 -52 -38 -14 Q-18 -20 -2 -34 Z" fill="#168a43"/>
+        <g class="head">
+          <circle cx="6" cy="-70" r="16" fill="#29c765"/>
+          <path d="M2 -84 Q4 -97 12 -90 Q8 -88 8 -83 Z" fill="#168a43"/>
+          <path d="M19 -75 Q36 -73 31 -60 Q25 -63 20 -64 Z" fill="#ff8a3d"/>
+          <circle cx="12" cy="-73" r="4.2" fill="#fff"/>
+          <circle cx="13" cy="-73" r="2.1" fill="#06120c"/>
+          <ellipse class="lid" cx="12" cy="-73" rx="4.7" ry="4.7" fill="#29c765"/>
+        </g>
+      </svg>
+    </div>
+    <div class="word" id="ldWord">Green Parrot</div>
+    <div class="sub">SOLUTIONS</div>
+    <div class="tag">Technology. Creativity. Growth.</div>
     <div class="bar"><i></i></div>
-    <div class="row"><span>Green Parrot Solutions</span><b>0%</b></div>
+    <div class="pct">0%</div>
   </div>
 </div>
 <script>
   (function () {
     var el = document.getElementById("gpLoader"), root = document.documentElement;
     if (!el) return;
-    if (location.pathname !== "/" || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
+    if (location.pathname !== "/") { el.remove(); return; }
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     root.style.overflow = "hidden";
-    var bar = el.querySelector("i"), num = el.querySelector("b"), p = 0, loaded = false, t0 = Date.now(), over = false;
+    el.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+    var word = document.getElementById("ldWord"), text = word.textContent;
+    word.setAttribute("aria-label", text); word.textContent = "";
+    text.split("").forEach(function (ch, k) {
+      var s = document.createElement("i");
+      s.textContent = ch === " " ? "\u00a0" : ch; s.style.setProperty("--k", k); word.appendChild(s);
+    });
+    var fill = el.querySelector(".bar i"), num = el.querySelector(".pct"), p = 0, loaded = false, t0 = Date.now(), over = false;
     addEventListener("load", function () { loaded = true; });
     function finish() {
       if (over) return; over = true;
@@ -39,9 +115,9 @@
       setTimeout(function () { root.style.overflow = ""; el.remove(); }, 1000);
     }
     var iv = setInterval(function () {
-      p = Math.min(100, p + (loaded ? 3.5 : (p < 85 ? 1.1 : 0.08)));
-      bar.style.transform = "scaleX(" + p / 100 + ")"; num.textContent = Math.floor(p) + "%";
-      if (p >= 100 && Date.now() - t0 > 1300) { clearInterval(iv); setTimeout(finish, 250); }
+      p = Math.min(100, p + (loaded ? 2.2 : (p < 85 ? (calm ? 2 : 0.7) : 0.06)));
+      fill.style.transform = "scaleX(" + p / 100 + ")"; num.textContent = Math.floor(p) + "%";
+      if (p >= 100 && Date.now() - t0 > (calm ? 700 : 2700)) { clearInterval(iv); setTimeout(finish, 300); }
     }, 28);
     setTimeout(finish, 7000); /* safety: never trap the visitor */
   })();
@@ -106,6 +182,16 @@
     max-height: 49px;
     object-fit: contain;
   }
+
+  /* Logo: parrot mark + wordmark */
+  .site-header .logo{gap:11px;text-decoration:none}
+  .site-header .logo-img{width:46px;height:46px;max-width:none;max-height:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .site-header .logo:hover .logo-img{transform:rotate(-10deg) scale(1.08)}
+  .site-header .logo-wordmark{display:flex;flex-direction:column;line-height:1.05}
+  .site-header .logo-wordmark strong{color:#f5fff8;font-family:"Manrope","DM Sans",sans-serif;font-size:17px;font-weight:800;letter-spacing:-.4px}
+  .site-header .logo-wordmark small{margin-top:3px;color:#29e58c;font-size:9px;font-weight:700;letter-spacing:.42em}
+  @media(max-width:480px){.site-header .logo-img{width:40px;height:40px}.site-header .logo-wordmark strong{font-size:15px}}
+  @media(max-width:340px){.site-header .logo-wordmark{display:none}}
 
   .site-header .main-nav {
     display: flex;
@@ -304,9 +390,15 @@
     <a href="/" class="logo" aria-label="Green Parrot Solutions home">
       <img
         src="/images/logo/logo.png"
-        alt="Green Parrot Solutions"
+        alt=""
         class="logo-img"
+        width="120"
+        height="120"
       />
+      <span class="logo-wordmark">
+        <strong>Green Parrot</strong>
+        <small>SOLUTIONS</small>
+      </span>
     </a>
 
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
