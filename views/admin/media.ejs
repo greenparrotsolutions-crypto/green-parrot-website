@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Library | Green Parrot Solutions</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f7f5;color:#26332b}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#123c2b;color:#fff;padding:26px 18px;flex-shrink:0}
+.sidebar h2{font-size:18px;margin-bottom:26px}
+.nav-item{display:block;padding:12px 14px;margin-bottom:6px;border-radius:10px;color:#dcefe4;text-decoration:none;font-size:14px}
+.nav-item:hover,.nav-item.active{background:rgba(255,255,255,.12);color:#fff}
+.main{flex:1;padding:32px;min-width:0}
+h1{font-size:26px;margin-bottom:6px}.sub{color:#5f7167;margin-bottom:24px}
+.card{background:#fff;border:1px solid #e1ebe5;border-radius:16px;padding:22px;margin-bottom:24px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select,button{font:inherit;padding:11px 16px;border-radius:10px;border:1px solid #cddbd2;background:#fff}
+.drop{border:2px dashed #9cc9b0;border-radius:14px;padding:38px 16px;text-align:center;color:#3d5a49;cursor:pointer;transition:background .2s,border-color .2s}
+.drop.over{background:#ecfdf3;border-color:#16a34a}
+.msg{margin-top:14px;font-size:14px;min-height:20px}.msg.err{color:#b42318}.msg.ok{color:#127a3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.img{border:1px solid #e1ebe5;border-radius:12px;overflow:hidden;background:#fff}
+.img .pic{aspect-ratio:4/3;background:#eef3ef center/contain no-repeat}
+.img .meta{padding:10px;font-size:12px;color:#5f7167;word-break:break-all}
+.img .acts{display:flex;gap:6px;padding:0 10px 10px}
+.img .acts button{flex:1;padding:7px;font-size:12px;cursor:pointer}
+.img .del{color:#b42318}
+.empty{color:#5f7167;padding:18px 0}
+@media(max-width:800px){.layout{flex-direction:column}.sidebar{width:100%}.main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Green Parrot Admin</h2>
+    <a href="/admin/dashboard" class="nav-item">🏠 Dashboard</a>
+    <a href="/admin/clients" class="nav-item">🤝 Our Clients</a>
+    <a href="/admin/media" class="nav-item active">🖼️ Media Library</a>
+    <form action="/admin/logout" method="POST"><button class="nav-item" style="width:100%;text-align:left;background:none;border:0;color:#dcefe4;cursor:pointer">🚪 Log out</button></form>
+  </aside>
+  <main class="main">
+    <h1>Media Library</h1>
+    <p class="sub">Upload logos, client images and portfolio screenshots. Copy an image's link to use it on the website.</p>
+
+    <% if (error) { %><div class="card msg err"><%= error %></div><% } %>
+
+    <div class="card">
+      <div class="row">
+        <label for="folder"><strong>Folder</strong></label>
+        <select id="folder">
+          <% folders.forEach(function(f){ %><option value="<%= f %>"><%= f %></option><% }) %>
+        </select>
+      </div>
+      <div class="drop" id="drop" tabindex="0">Drag images here, or click to choose files (JPG, PNG, WebP)</div>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+
+    <div class="card">
+      <strong>Uploaded images (<%= images.length %>)</strong>
+      <% if (!images.length) { %><p class="empty">No images yet. Upload your first image above.</p><% } %>
+      <div class="grid" style="margin-top:16px">
+        <% images.forEach(function(img){ %>
+          <div class="img">
+            <div class="pic" style="background-image:url('<%= img.url %>')"></div>
+            <div class="meta"><%= img.folder %> / <%= img.name %></div>
+            <div class="acts">
+              <button type="button" data-copy="<%= img.url %>">Copy link</button>
+              <button type="button" class="del" data-del="<%= img.path %>">Delete</button>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var drop=document.getElementById("drop"),file=document.getElementById("file"),msg=document.getElementById("msg"),folder=document.getElementById("folder");
+  function say(t,c){msg.textContent=t;msg.className="msg "+(c||"")}
+  // Shrink big photos in the browser so they stay under the 4 MB upload limit
+  function prepare(f){return new Promise(function(ok,fail){
+    var url=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){var s=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);ok(c.toDataURL(f.type==="image/png"?"image/png":"image/webp",.85))};
+    im.onerror=function(){fail(new Error(f.name+" is not a readable image."))};im.src=url})}
+  async function upload(files){
+    var done=0;
+    for(var i=0;i<files.length;i++){
+      var f=files[i];say("Uploading "+(i+1)+" of "+files.length+"…");
+      try{
+        var data=await prepare(f);
+        var r=await fetch("/admin/media/upload",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folder:folder.value,name:f.name,data:data})});
+        var j=await r.json();if(!j.success)throw new Error(j.error||"Upload failed.");done++;
+      }catch(e){say(e.message,"err");return}
+    }
+    say(done+" image(s) uploaded.","ok");setTimeout(function(){location.reload()},700);
+  }
+  drop.addEventListener("click",function(){file.click()});
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}});
+  file.addEventListener("change",function(){if(file.files.length)upload(file.files)});
+  ["dragenter","dragover"].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(e){if(e.dataTransfer.files.length)upload(e.dataTransfer.files)});
+  document.addEventListener("click",async function(e){
+    var c=e.target.getAttribute&&e.target.getAttribute("data-copy"),d=e.target.getAttribute&&e.target.getAttribute("data-del");
+    if(c){try{await navigator.clipboard.writeText(c);e.target.textContent="Copied";setTimeout(function(){e.target.textContent="Copy link"},1200)}catch(_){prompt("Copy this link:",c)}}
+    if(d&&confirm("Delete this image? This cannot be undone.")){
+      var r=await fetch("/admin/media/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:d})});
+      var j=await r.json();j.success?location.reload():say(j.error||"Could not delete.","err")}
+  });
+})();
+</script>
+</body>
+</html>

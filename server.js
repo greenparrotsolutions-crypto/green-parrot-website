@@ -16,7 +16,7 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ---- Body parsing ----
-app.use(express.json());
+app.use(express.json({ limit: "6mb" })); // 6 MB so admin image uploads work
 app.use(express.urlencoded({ extended: true }));
 // ---- Admin backend ----
 // If Supabase is misconfigured, only /admin is affected; the public site stays online.

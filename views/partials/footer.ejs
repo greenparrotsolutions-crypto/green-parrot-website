@@ -1,47 +1,86 @@
 <!-- views/partials/footer.ejs -->
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-<span class="logo-text light">
-  <strong>Green Parrot</strong>
-  <small>SOLUTIONS</small>
-</span>
+<style>
+  .gp-footer{position:relative;background:#06120c;color:#a1b5a7;font-family:"DM Sans",system-ui,sans-serif;padding:84px 0 0;overflow:hidden}
+  .gp-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#29e58c,transparent);opacity:.55}
+  .gp-footer a{color:inherit;text-decoration:none;transition:color .25s ease}
+  .gp-footer a:hover,.gp-footer a:focus-visible{color:#b9ff72}
+  .gp-footer-grid{display:grid;grid-template-columns:1.5fr .8fr 1.6fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+  .gp-footer-logo{display:inline-block;margin-bottom:18px}
+  .gp-footer-logo img{display:block;height:46px;width:auto;max-width:200px;object-fit:contain}
+  .gp-footer-about{max-width:340px;margin:0 0 22px;font-size:14px;line-height:1.7;color:#a1b5a7}
+  .gp-footer-contact{display:grid;gap:10px;font-size:14px}
+  .gp-footer h4{margin:0 0 18px;color:#f5fff8;font-size:14px;font-weight:700;letter-spacing:.2px}
+  .gp-footer-links{display:grid;gap:11px;font-size:14px}
+  .gp-footer-links.two{grid-template-columns:1fr 1fr;column-gap:24px}
+  .gp-footer-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;padding:13px 22px;border-radius:99px;
+    color:#06150d!important;font-weight:800;font-size:13px;background:linear-gradient(120deg,#b9ff72,#29e58c);transition:transform .25s ease,box-shadow .25s ease}
+  .gp-footer-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(41,229,140,.25)}
+  .gp-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:64px;padding:24px 0;
+    border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+  .gp-footer-bottom p{margin:0;color:#a1b5a7}
+  .gp-footer-legal{display:flex;gap:24px}
+  @media(max-width:1000px){.gp-footer-grid{grid-template-columns:1fr 1fr}.gp-footer-brand{grid-column:1/-1}}
+  @media(max-width:600px){.gp-footer{padding-top:60px}.gp-footer-grid{grid-template-columns:1fr}.gp-footer-links.two{grid-template-columns:1fr}
+    .gp-footer-bottom{flex-direction:column;align-items:flex-start;margin-top:44px}}
+</style>
 
-    <div class="footer-col">
+<footer class="gp-footer">
+  <div class="container gp-footer-grid">
+
+    <div class="gp-footer-brand">
+      <a href="/" class="gp-footer-logo" aria-label="Green Parrot Solutions home">
+        <img src="/images/logo/logo.png" alt="Green Parrot Solutions">
+      </a>
+      <p class="gp-footer-about">Websites, digital marketing, branding and CRM systems that help businesses attract customers and grow.</p>
+      <div class="gp-footer-contact">
+        <a href="tel:+916381843483">+91 63818 43483</a>
+        <a href="mailto:greenparrotsolutions@gmail.com">greenparrotsolutions@gmail.com</a>
+      </div>
+    </div>
+
+    <nav class="gp-footer-col" aria-label="Quick links">
       <h4>Quick Links</h4>
-      <a href="/#home">Home</a>
-      <a href="/#services">Services</a>
-      <a href="/#crm">Our CRM</a>
-      <a href="/#case-studies">Case Studies</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </div>
+      <div class="gp-footer-links">
+        <a href="/#home">Home</a>
+        <a href="/#services">Services</a>
+        <a href="/#case-studies">Our Work</a>
+        <a href="/#crm">Our CRM</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </nav>
 
-    <div class="footer-col">
+    <nav class="gp-footer-col" aria-label="Services">
       <h4>Services</h4>
-      <a href="/#services">Website Development</a>
-      <a href="/#services">Branding</a>
-      <a href="/#services">Social Media</a>
-      <a href="/#services">Meta Ads</a>
-      <a href="/#services">Google Ads</a>
-      <a href="/#services">Video Editing</a>
-      <a href="/#services">Influencer Marketing</a>
-      <a href="/#crm">CRM</a>
+      <div class="gp-footer-links two">
+        <a href="/services/website-development">Website Development</a>
+        <a href="/services/ecommerce-development">Ecommerce Development</a>
+        <a href="/services/branding">Branding &amp; Identity</a>
+        <a href="/services/social-media-management">Social Media Management</a>
+        <a href="/services/meta-advertising">Meta Advertising</a>
+        <a href="/services/google-advertising">Google Advertising</a>
+        <a href="/services/video-content-creation">Video &amp; Content Creation</a>
+        <a href="/services/influencer-marketing">Influencer Marketing</a>
+        <a href="/services/crm-automation">CRM &amp; Automation</a>
+        <a href="/services/customer-support">Customer Support</a>
+        <a href="/services/telecalling-team">Telecalling Team</a>
+      </div>
+    </nav>
+
+    <div class="gp-footer-col">
+      <h4>Connect</h4>
+      <div class="gp-footer-links">
+        <a href="https://instagram.com/greenparrotsolutions" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/916381843483" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <a href="/contact" class="gp-footer-cta">Get Free Consultation ↗</a>
     </div>
 
-    <div class="footer-col">
-      <h4>Follow Us</h4>
-      <a href="https://instagram.com/greenparrotsolutions" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="/contact" class="btn btn-primary footer-cta">Get Free Consultation →</a>
-    </div>
   </div>
 
-  <div class="container footer-bottom">
-    <p>&copy; <span id="year"></span> Green Parrot Solutions. All rights reserved.</p>
-    <div class="footer-legal">
+  <div class="container gp-footer-bottom">
+    <p>&copy; <span id="year"><%= new Date().getFullYear() %></span> Green Parrot Solutions. All rights reserved.</p>
+    <div class="gp-footer-legal">
       <a href="/privacy-policy">Privacy Policy</a>
       <a href="/terms">Terms &amp; Conditions</a>
     </div>

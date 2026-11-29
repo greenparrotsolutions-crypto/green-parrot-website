@@ -3,7 +3,8 @@
 /* 1. Headline: each word rises out of a mask on page load */
 .mw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
 .mw > b { display: inline-block; font: inherit; transform: translateY(112%);
-  animation: mwRise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.15s + var(--i) * .09s); }
+  animation: mwRise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.15s + var(--i) * .09s); animation-play-state: paused; }
+html.gp-ready .mw > b { animation-play-state: running; }
 @keyframes mwRise { to { transform: translateY(0); } }
 
 /* 2. "Business Growth." gets a slow light sweep */
@@ -14,6 +15,8 @@
   animation: mwRise .9s cubic-bezier(.2,.8,.2,1) forwards, mwSweep 5s ease-in-out 1.6s infinite;
   animation-delay: calc(.15s + var(--i) * .09s), 1.6s;
 }
+.gp-hero-copy h1 span .mw > b { animation-play-state: paused, paused; }
+html.gp-ready .gp-hero-copy h1 span .mw > b { animation-play-state: running, running; }
 @keyframes mwSweep { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 
 /* 3. Cursor spotlight inside service cards */

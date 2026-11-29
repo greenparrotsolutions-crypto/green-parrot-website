@@ -171,4 +171,7 @@ router.post("/logout", (req, res) => {
   res.redirect("/admin/login");
 });
 
+// Media library (image uploads)
+require("./adminMedia")(router, requireAdmin);
+
 module.exports = router;

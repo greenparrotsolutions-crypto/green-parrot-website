@@ -822,9 +822,9 @@
       transition: .35s ease;
     }
 
+    /* Static cards: no hover lift, no slide-in, no inner scrolling */
     .gp-reel-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 20px 45px rgba(10,40,20,.10);
+      transform: none;
     }
 
     .gp-reel-card iframe {
@@ -833,6 +833,8 @@
       height: 420px;
       border: 0;
       background: #e9f0eb;
+      overflow: hidden;
+      touch-action: pan-y; /* page scrolls normally when swiping over a video */
     }
 
     .gp-reel-info {
@@ -1569,7 +1571,9 @@
 
   <% }); %>
 
+  </div>
 </div>
+    </section>
 
     <!-- CLIENTS -->
     <section class="gp-section gp-clients" id="clients">
@@ -1751,11 +1755,12 @@
           ]; %>
 
           <% adReels.forEach(function(url, index) { %>
-            <article class="gp-reel-card gp-reveal">
+            <article class="gp-reel-card">
               <iframe
                 src="<%= url %>embed/"
                 title="Green Parrot advertising reel <%= index + 1 %>"
                 loading="lazy"
+                scrolling="no"
                 allowfullscreen>
               </iframe>
               <div class="gp-reel-info">
@@ -1795,11 +1800,12 @@
           ]; %>
 
           <% influencerReels.forEach(function(url, index) { %>
-            <article class="gp-reel-card gp-reveal">
+            <article class="gp-reel-card">
               <iframe
                 src="<%= url %>embed/"
                 title="Micro influencer campaign <%= index + 1 %>"
                 loading="lazy"
+                scrolling="no"
                 allowfullscreen>
               </iframe>
               <div class="gp-reel-info">

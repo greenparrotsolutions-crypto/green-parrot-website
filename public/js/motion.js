@@ -3,6 +3,7 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   document.addEventListener("DOMContentLoaded", function () {
+    if (!document.getElementById("gpLoader")) document.documentElement.classList.add("gp-ready");
     // 1. Split the hero headline into words (keeps the existing <span> line)
     var h1 = document.querySelector(".gp-hero-copy h1");
     if (h1) {
