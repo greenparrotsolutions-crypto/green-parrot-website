@@ -1,0 +1,2252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Our Work & Services | Green Parrot Solutions</title>
+  <meta name="description" content="Explore Green Parrot Solutions' websites, branding, social media management, advertising, content creation, CRM automation, customer support and telecalling services.">
+  <link rel="canonical" href="https://www.greenparrotsolutions.com/websites">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gp-dark: #07110e;
+      --gp-dark-2: #0c1914;
+      --gp-card: #11221a;
+      --gp-green: #a5f36c;
+      --gp-green-2: #6edb91;
+      --gp-text: #f4f7f3;
+      --gp-muted: #a8b6ad;
+      --gp-light: #f4f7f3;
+      --gp-ink: #17231c;
+      --gp-border: rgba(255,255,255,.12);
+      --gp-radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--gp-text);
+      background: var(--gp-dark);
+    }
+
+    .work-page {
+      overflow: hidden;
+      background: var(--gp-dark);
+    }
+
+    .work-page a { text-decoration: none; }
+
+    .work-container {
+      width: min(1180px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    .work-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gp-green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .work-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--gp-green);
+    }
+
+    .work-section-heading {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .work-section-heading h2 {
+      margin: 0 0 18px;
+      font: 800 clamp(32px, 5vw, 54px)/1.12 "Manrope", sans-serif;
+      letter-spacing: -2px;
+    }
+
+    .work-section-heading p {
+      max-width: 720px;
+      color: var(--gp-muted);
+      font-size: 16px;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    .work-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 23px;
+      border-radius: 50px;
+      background: var(--gp-green);
+      color: #102015;
+      font-weight: 800;
+      font-size: 14px;
+      transition: .25s ease;
+      border: 1px solid var(--gp-green);
+    }
+
+    .work-btn:hover {
+      transform: translateY(-3px);
+      background: #c1ff91;
+      box-shadow: 0 12px 30px rgba(165,243,108,.18);
+    }
+
+    .work-btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,.28);
+      color: white;
+    }
+
+    .work-btn-outline:hover {
+      background: white;
+      color: var(--gp-dark);
+    }
+
+    /* HERO */
+
+    .work-hero {
+      min-height: 660px;
+      padding: 180px 0 100px;
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 80% 25%, rgba(83,191,116,.20), transparent 35%),
+        radial-gradient(ellipse at 10% 75%, rgba(165,243,108,.10), transparent 35%),
+        linear-gradient(135deg, #07110e 0%, #0c2117 55%, #07110e 100%);
+    }
+
+    .work-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .work-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .work-hero h1 {
+      max-width: 780px;
+      margin: 0 0 25px;
+      font: 800 clamp(42px, 6vw, 76px)/1.05 "Manrope", sans-serif;
+      letter-spacing: -3px;
+    }
+
+    .work-hero h1 span {
+      color: var(--gp-green);
+    }
+
+    .work-hero-copy {
+      max-width: 650px;
+      color: #c1cec5;
+      font-size: 17px;
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    .work-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .work-hero-visual {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+
+    .work-orbit {
+      width: min(350px, 90%);
+      aspect-ratio: 1;
+      border: 1px solid rgba(165,243,108,.28);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 100px rgba(91,205,123,.12), inset 0 0 70px rgba(91,205,123,.08);
+    }
+
+    .work-orbit::before,
+    .work-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border: 1px dashed rgba(165,243,108,.25);
+      border-radius: 50%;
+    }
+
+    .work-orbit::after {
+      inset: 70px;
+      border-style: solid;
+      border-color: rgba(165,243,108,.18);
+    }
+
+    .work-orbit-center {
+      width: 135px;
+      height: 135px;
+      border-radius: 38px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: linear-gradient(145deg, #b5ff80, #5fc98b);
+      color: #0b1c11;
+      font: 800 19px/1.2 "Manrope", sans-serif;
+      transform: rotate(-8deg);
+      box-shadow: 0 20px 70px rgba(165,243,108,.22);
+    }
+
+    .work-orbit-tag {
+      position: absolute;
+      padding: 11px 15px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 30px;
+      background: rgba(15,35,25,.85);
+      color: #e9f6eb;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(12px);
+    }
+
+    .work-orbit-tag.tag-one { top: 8%; left: 2%; }
+    .work-orbit-tag.tag-two { top: 17%; right: -3%; }
+    .work-orbit-tag.tag-three { bottom: 15%; left: -5%; }
+    .work-orbit-tag.tag-four { bottom: 5%; right: 1%; }
+
+    /* INTRO STRIP */
+
+    .work-intro-strip {
+      padding: 28px 0;
+      background: #102219;
+      border-top: 1px solid var(--gp-border);
+      border-bottom: 1px solid var(--gp-border);
+    }
+
+    .work-intro-items {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .work-intro-item {
+      text-align: center;
+      color: #dce8df;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .work-intro-item span {
+      display: block;
+      color: var(--gp-green);
+      font: 800 27px "Manrope", sans-serif;
+      margin-bottom: 5px;
+    }
+
+    /* WEBSITES */
+
+    .work-websites {
+      padding: 110px 0;
+      background: var(--gp-light);
+      color: var(--gp-ink);
+    }
+
+    .work-websites .work-section-heading p { color: #617067; }
+
+    .work-project-group { margin-top: 55px; }
+
+    .work-project-group-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .work-project-group-title h3 {
+      font: 800 24px "Manrope", sans-serif;
+      margin: 0;
+    }
+
+    .work-project-group-title span {
+      color: #6d7d72;
+      font-size: 13px;
+    }
+
+    .work-project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .work-project-card {
+      overflow: hidden;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid #e1e9e2;
+      box-shadow: 0 15px 40px rgba(21,49,30,.06);
+      transition: .3s ease;
+    }
+
+    .work-project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 50px rgba(21,49,30,.12);
+    }
+
+    .work-browser {
+      height: 260px;
+      position: relative;
+      overflow: hidden;
+      background: #e9eee9;
+      border-bottom: 1px solid #e0e7e0;
+    }
+
+    .work-browser-bar {
+      height: 34px;
+      background: #e8ece8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 13px;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 2;
+    }
+
+    .work-browser-dot {
+      width: 8px;
+      height: 8px;
+      background: #b5c0b7;
+      border-radius: 50%;
+    }
+
+    .work-browser iframe {
+      position: absolute;
+      top: 34px;
+      left: 0;
+      width: 200%;
+      height: 452px;
+      border: 0;
+      transform: scale(.5);
+      transform-origin: top left;
+      background: white;
+    }
+
+    .work-preview-fallback {
+      position: absolute;
+      inset: 34px 0 0;
+      display: grid;
+      place-items: center;
+      padding: 25px;
+      text-align: center;
+      background: linear-gradient(135deg, #e7f2e8, #d5e7d8);
+      color: #294b34;
+    }
+
+    .work-preview-fallback strong {
+      display: block;
+      font: 800 24px "Manrope", sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .work-preview-fallback span {
+      font-size: 12px;
+    }
+
+    .work-project-content { padding: 25px; }
+
+    .work-project-category {
+      color: #548d57;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .work-project-content h4 {
+      font: 800 25px "Manrope", sans-serif;
+      margin: 10px 0;
+    }
+
+    .work-project-content p {
+      color: #627067;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0 0 16px;
+    }
+
+    .work-project-details {
+      padding: 16px 0;
+      border-top: 1px solid #e9eee9;
+      border-bottom: 1px solid #e9eee9;
+      margin-bottom: 18px;
+    }
+
+    .work-project-details strong {
+      display: block;
+      color: #203b29;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .work-project-details span {
+      color: #6a786e;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .work-project-link {
+      color: #246b38;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .work-project-link:hover { color: #0b351a; }
+
+    /* SERVICES */
+
+    .work-services {
+      padding: 115px 0;
+      background:
+        radial-gradient(circle at 95% 10%, rgba(93,191,117,.10), transparent 25%),
+        var(--gp-dark);
+    }
+
+    .work-service-list {
+      display: grid;
+      gap: 22px;
+    }
+
+    .work-service-card {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 25px;
+      padding: 34px;
+      border: 1px solid var(--gp-border);
+      border-radius: var(--gp-radius);
+      background: linear-gradient(130deg, rgba(20,43,30,.95), rgba(12,26,19,.95));
+      transition: .3s ease;
+    }
+
+    .work-service-card:hover {
+      border-color: rgba(165,243,108,.45);
+      transform: translateY(-3px);
+    }
+
+    .work-service-number {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(165,243,108,.10);
+      color: var(--gp-green);
+      font: 800 20px "Manrope", sans-serif;
+    }
+
+    .work-service-main h3 {
+      font: 800 25px "Manrope", sans-serif;
+      margin: 0 0 12px;
+    }
+
+    .work-service-main > p {
+      color: #b4c3b8;
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 0 0 22px;
+      max-width: 950px;
+    }
+
+    .work-service-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .work-service-columns h4 {
+      color: var(--gp-green);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0 0 12px;
+    }
+
+    .work-service-columns ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .work-service-columns li {
+      position: relative;
+      padding: 0 0 9px 19px;
+      color: #d3ded5;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .work-service-columns li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gp-green);
+      font-weight: 800;
+    }
+
+    .work-service-result {
+      margin-top: 20px;
+      padding: 14px 17px;
+      border-radius: 12px;
+      background: rgba(165,243,108,.07);
+      color: #d8e9d9;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .work-service-result strong { color: var(--gp-green); }
+
+    /* BRANDING FEATURE */
+
+    .work-branding {
+      padding: 110px 0;
+      background: #eaf2eb;
+      color: var(--gp-ink);
+    }
+
+    .work-branding .work-section-heading p { color: #647369; }
+
+    .work-branding-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .work-branding-visual {
+      min-height: 450px;
+      border-radius: 28px;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(165,243,108,.45), transparent 28%),
+        linear-gradient(145deg, #10251a, #1b4730);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-branding-visual::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      right: -70px;
+      bottom: -100px;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.04), 0 0 0 70px rgba(255,255,255,.03);
+    }
+
+    .work-branding-visual small {
+      color: var(--gp-green);
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    .work-branding-visual h3 {
+      max-width: 340px;
+      margin-top: 70px;
+      font: 800 40px/1.15 "Manrope", sans-serif;
+    }
+
+    .work-branding-swatches {
+      display: flex;
+      gap: 12px;
+      margin-top: 50px;
+    }
+
+    .work-branding-swatches span {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      border: 2px solid rgba(255,255,255,.3);
+    }
+
+    .work-branding-copy h3 {
+      font: 800 28px "Manrope", sans-serif;
+      margin: 0 0 14px;
+    }
+
+    .work-branding-copy p {
+      color: #637268;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .work-branding-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .work-branding-point {
+      padding: 16px;
+      background: white;
+      border: 1px solid #dce8de;
+      border-radius: 14px;
+      color: #294633;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* CONTENT SAMPLES */
+
+    .work-content {
+      padding: 110px 0;
+      background: #0d1b14;
+    }
+
+    .work-sample-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .work-sample-card {
+      min-height: 230px;
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid var(--gp-border);
+      background: linear-gradient(145deg, #172c20, #0e1b14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-sample-card small {
+      color: var(--gp-green);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .work-sample-card h3 {
+      font: 800 23px "Manrope", sans-serif;
+      margin: 20px 0 8px;
+    }
+
+    .work-sample-card p {
+      color: #aebdb1;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .work-sample-card a {
+      margin-top: 20px;
+      color: var(--gp-green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .work-reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .work-reel {
+      padding: 12px;
+      border: 1px solid var(--gp-border);
+      border-radius: 16px;
+      background: #12231a;
+      min-width: 0;
+    }
+
+    .work-reel blockquote {
+      margin: 0 auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    .work-reel-link {
+      display: block;
+      padding: 12px 5px 3px;
+      color: var(--gp-green);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .work-influencers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .work-influencers a {
+      display: inline-flex;
+      padding: 12px 17px;
+      border-radius: 30px;
+      color: #e6f2e8;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .work-influencers a:hover {
+      color: var(--gp-dark);
+      background: var(--gp-green);
+    }
+
+    /* BUSINESS SUPPORT */
+
+    .work-operations {
+      padding: 110px 0;
+      background: var(--gp-light);
+      color: var(--gp-ink);
+    }
+
+    .work-operations .work-section-heading p { color: #637268; }
+
+    .work-operations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .work-operation-card {
+      padding: 28px;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid #e1e9e2;
+      box-shadow: 0 10px 30px rgba(20,50,28,.04);
+    }
+
+    .work-operation-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: #e9f7e9;
+      color: #286c3b;
+      font-size: 23px;
+      margin-bottom: 22px;
+    }
+
+    .work-operation-card h3 {
+      font: 800 21px "Manrope", sans-serif;
+      margin: 0 0 12px;
+    }
+
+    .work-operation-card p {
+      color: #68776c;
+      font-size: 14px;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    /* COMPLETE SOLUTION */
+
+    .work-solution {
+      padding: 110px 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(112,210,133,.14), transparent 50%),
+        #08130e;
+      text-align: center;
+    }
+
+    .work-solution .work-section-heading {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .work-solution .work-section-heading p { margin: auto; }
+
+    .work-solution-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin: 45px 0;
+      text-align: left;
+    }
+
+    .work-solution-step {
+      padding: 23px;
+      border: 1px solid var(--gp-border);
+      border-radius: 17px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .work-solution-step span {
+      color: var(--gp-green);
+      font: 800 26px "Manrope", sans-serif;
+    }
+
+    .work-solution-step h3 {
+      font: 800 17px "Manrope", sans-serif;
+      margin: 13px 0 8px;
+    }
+
+    .work-solution-step p {
+      color: #aebbb1;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* ENQUIRY */
+
+    .work-enquiry {
+      padding: 110px 0;
+      background: #eef4ef;
+      color: var(--gp-ink);
+    }
+
+    .work-enquiry-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .work-enquiry-copy h2 {
+      font: 800 clamp(32px, 4vw, 47px)/1.12 "Manrope", sans-serif;
+      letter-spacing: -1.5px;
+      margin: 0 0 18px;
+    }
+
+    .work-enquiry-copy p {
+      color: #637268;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .work-enquiry-note {
+      margin-top: 25px;
+      padding: 20px;
+      border-left: 3px solid #65b66c;
+      background: white;
+      color: #526358;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .work-form {
+      padding: 32px;
+      border-radius: 23px;
+      background: white;
+      border: 1px solid #dce7dd;
+      box-shadow: 0 18px 50px rgba(25,54,33,.08);
+    }
+
+    .work-form h3 {
+      font: 800 24px "Manrope", sans-serif;
+      margin: 0 0 8px;
+    }
+
+    .work-form-intro {
+      color: #758278;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .work-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .work-field { margin-bottom: 16px; }
+
+    .work-field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #33483a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .work-field input,
+    .work-field select,
+    .work-field textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #dce5dd;
+      border-radius: 10px;
+      background: #fbfdfb;
+      color: #203328;
+      font: 14px "DM Sans", sans-serif;
+      outline: none;
+    }
+
+    .work-field input:focus,
+    .work-field select:focus,
+    .work-field textarea:focus {
+      border-color: #68b978;
+      box-shadow: 0 0 0 3px rgba(104,185,120,.12);
+    }
+
+    .work-field textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .work-form button {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .work-form-status {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .work-form-status.success {
+      display: block;
+      color: #205b30;
+      background: #e7f7e9;
+    }
+
+    .work-form-status.error {
+      display: block;
+      color: #8a2929;
+      background: #fff0f0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .work-hero-grid,
+      .work-branding-layout,
+      .work-enquiry-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .work-hero-visual { min-height: 340px; }
+
+      .work-intro-items { grid-template-columns: repeat(2, 1fr); }
+
+      .work-project-grid { grid-template-columns: 1fr 1fr; }
+
+      .work-sample-grid,
+      .work-operations-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .work-reels { grid-template-columns: repeat(2, 1fr); }
+
+      .work-solution-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .work-container { width: min(100% - 30px, 1180px); }
+
+      .work-hero {
+        padding: 140px 0 65px;
+        min-height: auto;
+      }
+
+      .work-hero h1 {
+        letter-spacing: -1.8px;
+        font-size: 43px;
+      }
+
+      .work-hero-copy { font-size: 15px; }
+
+      .work-hero-visual { min-height: 290px; }
+
+      .work-orbit { width: 250px; }
+
+      .work-orbit-tag { font-size: 10px; padding: 8px 10px; }
+
+      .work-orbit-center {
+        width: 105px;
+        height: 105px;
+        font-size: 15px;
+      }
+
+      .work-section-heading { margin-bottom: 32px; }
+
+      .work-section-heading h2 { letter-spacing: -1px; }
+
+      .work-websites,
+      .work-services,
+      .work-branding,
+      .work-content,
+      .work-operations,
+      .work-solution,
+      .work-enquiry {
+        padding: 75px 0;
+      }
+
+      .work-project-grid,
+      .work-sample-grid,
+      .work-operations-grid,
+      .work-reels,
+      .work-solution-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .work-browser { height: 220px; }
+
+      .work-service-card {
+        grid-template-columns: 1fr;
+        padding: 23px;
+        gap: 15px;
+      }
+
+      .work-service-columns { grid-template-columns: 1fr; gap: 18px; }
+
+      .work-service-main h3 { font-size: 22px; }
+
+      .work-branding-visual { min-height: 360px; }
+
+      .work-branding-visual h3 {
+        margin-top: 55px;
+        font-size: 33px;
+      }
+
+      .work-branding-points { grid-template-columns: 1fr; }
+
+      .work-form { padding: 22px; }
+
+      .work-form-grid { grid-template-columns: 1fr; gap: 0; }
+
+      .work-intro-item { font-size: 12px; }
+
+      .work-intro-item span { font-size: 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<%- include("partials/header") %>
+
+<main class="work-page">
+
+  <!-- HERO -->
+  <section class="work-hero">
+    <div class="work-container work-hero-grid">
+      <div>
+        <div class="work-eyebrow">Green Parrot Solutions · Our Work & Services</div>
+        <h1>We Build Brands.<br>We Create <span>Growth.</span></h1>
+        <p class="work-hero-copy">
+          Your business needs more than just a website. It needs a strong brand,
+          a professional digital presence, consistent marketing, customer
+          communication and systems that help it grow. We bring these services
+          together under one team.
+        </p>
+        <div class="work-hero-actions">
+          <a class="work-btn" href="#enquiry">Discuss Your Project ↗</a>
+          <a class="work-btn work-btn-outline" href="#our-work">Explore Our Work</a>
+        </div>
+      </div>
+
+      <div class="work-hero-visual">
+        <div class="work-orbit">
+          <div class="work-orbit-center">GREEN<br>PARROT<br>SOLUTIONS</div>
+          <div class="work-orbit-tag tag-one">Branding</div>
+          <div class="work-orbit-tag tag-two">Websites</div>
+          <div class="work-orbit-tag tag-three">Marketing</div>
+          <div class="work-orbit-tag tag-four">Business Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <section class="work-intro-strip">
+    <div class="work-container work-intro-items">
+      <div class="work-intro-item"><span>01</span>Build Your Brand</div>
+      <div class="work-intro-item"><span>02</span>Establish Your Presence</div>
+      <div class="work-intro-item"><span>03</span>Reach More Customers</div>
+      <div class="work-intro-item"><span>04</span>Manage & Grow</div>
+    </div>
+  </section>
+
+  <!-- WEBSITE PORTFOLIO -->
+  <section class="work-websites" id="our-work">
+    <div class="work-container">
+      <div class="work-section-heading">
+        <div class="work-eyebrow">Selected Projects</div>
+        <h2>Websites We've Built</h2>
+        <p>
+          Explore a selection of websites developed for different businesses
+          and industries. From service-based business websites to ecommerce
+          stores, we build digital experiences around each business's needs.
+        </p>
+      </div>
+
+      <div class="work-project-group">
+        <div class="work-project-group-title">
+          <h3>Service & Business Websites</h3>
+          <span>Professional websites for service-based businesses</span>
+        </div>
+
+        <div class="work-project-grid">
+
+          <article class="work-project-card">
+            <div class="work-browser">
+              <div class="work-browser-bar">
+                <span class="work-browser-dot"></span><span class="work-browser-dot"></span><span class="work-browser-dot"></span>
+              </div>
+              <iframe src="https://www.nestbuild.co.nz/" title="Nest Build website preview" loading="lazy"></iframe>
+              <div class="work-preview-fallback">
+                <div><strong>Nest Build</strong><span>Open the live website to explore the full project</span></div>
+              </div>
+            </div>
+            <div class="work-project-content">
+              <div class="work-project-category">Service Website · Construction</div>
+              <h4>Nest Build</h4>
+              <p>
+                A digital presence for a container-home and building solutions
+                business. The website helps visitors understand the company's
+                services, explore its offering and make enquiries.
+              </p>
+              <div class="work-project-details">
+                <strong>Project focus</strong>
+                <span>Business presentation · Service information · Enquiry journey · Responsive website experience</span>
+              </div>
+              <a class="work-project-link" href="https://www.nestbuild.co.nz/" target="_blank" rel="noopener">Visit Live Website ↗</a>
+            </div>
+          </article>
+
+          <article class="work-project-card">
+            <div class="work-browser">
+              <div class="work-browser-bar">
+                <span class="work-browser-dot"></span><span class="work-browser-dot"></span><span class="work-browser-dot"></span>
+              </div>
+              <iframe src="https://www.manchestersuites.in/" title="Manchester Suites website preview" loading="lazy"></iframe>
+              <div class="work-preview-fallback">
+                <div><strong>Manchester Suites</strong><span>Open the live website to explore the full project</span></div>
+              </div>
+            </div>
+            <div class="work-project-content">
+              <div class="work-project-category">Service Website · Hospitality</div>
+              <h4>Manchester Suites</h4>
+              <p>
+                A business website for a hospitality and accommodation
+                offering, presenting property information and helping visitors
+                understand the available stay experience.
+              </p>
+              <div class="work-project-details">
+                <strong>Project focus</strong>
+                <span>Hospitality presentation · Information structure · Customer enquiries · Mobile-friendly layout</span>
+              </div>
+              <a class="work-project-link" href="https://www.manchestersuites.in/" target="_blank" rel="noopener">Visit Live Website ↗</a>
+            </div>
+          </article>
+
+          <article class="work-project-card">
+            <div class="work-browser">
+              <div class="work-browser-bar">
+                <span class="work-browser-dot"></span><span class="work-browser-dot"></span><span class="work-browser-dot"></span>
+              </div>
+              <iframe src="https://www.amoragraphix.com/" title="Amora Graphix website preview" loading="lazy"></iframe>
+              <div class="work-preview-fallback">
+                <div><strong>Amora Graphix</strong><span>Open the live website to explore the full project</span></div>
+              </div>
+            </div>
+            <div class="work-project-content">
+              <div class="work-project-category">Service Website · Creative Business</div>
+              <h4>Amora Graphix</h4>
+              <p>
+                A digital platform for a creative and graphics-focused business,
+                designed to introduce its work, communicate its services and
+                give potential customers a way to connect.
+              </p>
+              <div class="work-project-details">
+                <strong>Project focus</strong>
+                <span>Creative business presentation · Service showcase · Brand communication · Contact journey</span>
+              </div>
+              <a class="work-project-link" href="https://www.amoragraphix.com/" target="_blank" rel="noopener">Visit Live Website ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="work-project-group">
+        <div class="work-project-group-title">
+          <h3>Ecommerce Websites</h3>
+          <span>Online stores designed to support product sales</span>
+        </div>
+
+        <div class="work-project-grid">
+
+          <article class="work-project-card">
+            <div class="work-browser">
+              <div class="work-browser-bar">
+                <span class="work-browser-dot"></span><span class="work-browser-dot"></span><span class="work-browser-dot"></span>
+              </div>
+              <iframe src="https://sockmakers.com/" title="Sockmakers ecommerce website preview" loading="lazy"></iframe>
+              <div class="work-preview-fallback">
+                <div><strong>Sockmakers</strong><span>Open the live store to explore products</span></div>
+              </div>
+            </div>
+            <div class="work-project-content">
+              <div class="work-project-category">Ecommerce · Fashion & Apparel</div>
+              <h4>Sockmakers</h4>
+              <p>
+                An online shopping experience for socks and related products.
+                The store structure helps customers browse product collections,
+                view product details and shop online.
+              </p>
+              <div class="work-project-details">
+                <strong>Project focus</strong>
+                <span>Product catalogue · Product variations · Online shopping · Ecommerce management</span>
+              </div>
+              <a class="work-project-link" href="https://sockmakers.com/" target="_blank" rel="noopener">Visit Live Store ↗</a>
+            </div>
+          </article>
+
+          <article class="work-project-card">
+            <div class="work-browser">
+              <div class="work-browser-bar">
+                <span class="work-browser-dot"></span><span class="work-browser-dot"></span><span class="work-browser-dot"></span>
+              </div>
+              <iframe src="https://dreampro.in/" title="DreamPro ecommerce website preview" loading="lazy"></iframe>
+              <div class="work-preview-fallback">
+                <div><strong>DreamPro</strong><span>Open the live store to explore products</span></div>
+              </div>
+            </div>
+            <div class="work-project-content">
+              <div class="work-project-category">Ecommerce · Online Retail</div>
+              <h4>DreamPro</h4>
+              <p>
+                An ecommerce website that gives customers an online destination
+                to discover products, review product information and proceed
+                through a shopping journey.
+              </p>
+              <div class="work-project-details">
+                <strong>Project focus</strong>
+                <span>Online storefront · Product presentation · Shopping journey · Store management</span>
+              </div>
+              <a class="work-project-link" href="https://dreampro.in/" target="_blank" rel="noopener">Visit Live Store ↗</a>
+            </div>
+          </article>
+
+          <article class="work-project-card">
+            <div class="work-browser">
+              <div class="work-browser-bar">
+                <span class="work-browser-dot"></span><span class="work-browser-dot"></span><span class="work-browser-dot"></span>
+              </div>
+              <iframe src="https://posterculture.in/" title="Poster Culture ecommerce website preview" loading="lazy"></iframe>
+              <div class="work-preview-fallback">
+                <div><strong>Poster Culture</strong><span>Open the live store to explore products</span></div>
+              </div>
+            </div>
+            <div class="work-project-content">
+              <div class="work-project-category">Ecommerce · Posters & Lifestyle</div>
+              <h4>Poster Culture</h4>
+              <p>
+                An online store experience for poster and creative products,
+                helping visitors discover designs and explore products through
+                an organised ecommerce layout.
+              </p>
+              <div class="work-project-details">
+                <strong>Project focus</strong>
+                <span>Visual product catalogue · Product discovery · Ecommerce experience · Store administration</span>
+              </div>
+              <a class="work-project-link" href="https://posterculture.in/" target="_blank" rel="noopener">Visit Live Store ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <p style="color:#718076;font-size:12px;line-height:1.7;margin-top:25px;">
+        Note: Live website previews depend on whether each external website permits embedding.
+        If a preview does not load, use the Visit Live Website link to open the project.
+      </p>
+    </div>
+  </section>
+
+  <!-- ALL SERVICES -->
+  <section class="work-services" id="all-services">
+    <div class="work-container">
+      <div class="work-section-heading">
+        <div class="work-eyebrow">What We Do</div>
+        <h2>Complete Digital & Business Support Services</h2>
+        <p>
+          We work with businesses at different stages — from building a new
+          brand and launching a website to marketing, customer acquisition,
+          customer communication and operational support.
+        </p>
+      </div>
+
+      <div class="work-service-list">
+
+        <article class="work-service-card" id="website-development">
+          <div class="work-service-number">01</div>
+          <div class="work-service-main">
+            <h3>Website Development</h3>
+            <p>
+              Your website is often the first place a potential customer
+              experiences your business. We design and develop professional,
+              responsive websites that communicate your value, present your
+              services clearly and make it easy for visitors to contact you.
+              Whether you need a business website, landing page, portfolio or
+              custom website, we plan the structure around your goals and
+              customer journey.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Business and corporate websites</li>
+                  <li>Service and portfolio websites</li>
+                  <li>Landing pages and campaign pages</li>
+                  <li>Responsive mobile and tablet layouts</li>
+                  <li>Contact forms and enquiry integrations</li>
+                  <li>Basic on-page SEO structure</li>
+                  <li>Website speed and usability improvements</li>
+                  <li>Custom features and third-party integrations</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Establishes a professional online presence</li>
+                  <li>Explains your products and services clearly</li>
+                  <li>Gives customers a convenient way to enquire</li>
+                  <li>Supports digital advertising campaigns</li>
+                  <li>Creates a central destination for your brand</li>
+                  <li>Provides a foundation for future digital growth</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A complete, responsive business website designed around your brand, content and customer enquiry goals.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="ecommerce-development">
+          <div class="work-service-number">02</div>
+          <div class="work-service-main">
+            <h3>Ecommerce Development</h3>
+            <p>
+              We create online stores that allow businesses to showcase
+              products and sell through a structured shopping experience.
+              From product categories and product pages to cart, checkout and
+              order management, we build the essential parts of an ecommerce
+              operation. We can also set up an easy-to-use backend so your
+              team can add products, update prices, manage stock and maintain
+              the store without editing code.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Custom ecommerce website design</li>
+                  <li>Product categories and product pages</li>
+                  <li>Product variations, sizes and colours</li>
+                  <li>Shopping cart and checkout setup</li>
+                  <li>Payment gateway integration</li>
+                  <li>Shipping and delivery configuration</li>
+                  <li>Order and inventory management</li>
+                  <li>Backend product management training</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Sell products through your own online store</li>
+                  <li>Organise products in a searchable catalogue</li>
+                  <li>Make product updates easier for your team</li>
+                  <li>Manage customer orders in one place</li>
+                  <li>Support online promotions and campaigns</li>
+                  <li>Build a store that can expand with your range</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> An online store with product management, shopping functionality and an administration process suited to your business.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="branding">
+          <div class="work-service-number">03</div>
+          <div class="work-service-main">
+            <h3>Complete Branding & Identity</h3>
+            <p>
+              A strong brand is more than a logo. It is the way your business
+              looks, sounds and communicates across every customer touchpoint.
+              We help create a consistent identity that makes your business
+              recognisable — from your logo and brand colours to your website,
+              social media profiles, marketing creatives and promotional
+              materials. We can build a new identity or improve an existing one.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Brand discovery and creative direction</li>
+                  <li>Logo design and logo variations</li>
+                  <li>Brand colours and typography selection</li>
+                  <li>Brand guidelines and visual consistency</li>
+                  <li>Business cards and stationery designs</li>
+                  <li>Social media profile branding</li>
+                  <li>Branded post, story and cover designs</li>
+                  <li>Website visual identity and design direction</li>
+                  <li>Promotional and advertising creatives</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Creates a recognisable business identity</li>
+                  <li>Builds a consistent appearance across platforms</li>
+                  <li>Helps communicate your brand personality</li>
+                  <li>Improves the professionalism of your presentation</li>
+                  <li>Makes marketing materials feel connected</li>
+                  <li>Gives your business a foundation for growth</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A connected brand identity covering logo, colours, typography, brand assets, social media presentation and website design direction.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="social-media">
+          <div class="work-service-number">04</div>
+          <div class="work-service-main">
+            <h3>Social Media Management</h3>
+            <p>
+              Social media needs consistent planning, creative content and
+              regular communication. We help businesses build and maintain
+              their presence across relevant platforms such as Instagram and
+              Facebook. Our work can include planning monthly content,
+              designing branded posts, producing reels, writing captions,
+              scheduling content and helping manage audience interactions.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Social media account setup and optimisation</li>
+                  <li>Monthly content planning and calendars</li>
+                  <li>Branded post and carousel designs</li>
+                  <li>Stories, reels and short-form content</li>
+                  <li>Captions, hashtags and content copy</li>
+                  <li>Content scheduling and publishing</li>
+                  <li>Campaign and promotional content</li>
+                  <li>Performance review and reporting</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Maintains a consistent online presence</li>
+                  <li>Communicates offers and business updates</li>
+                  <li>Builds familiarity with your brand</li>
+                  <li>Gives followers useful and engaging content</li>
+                  <li>Supports website visits and enquiries</li>
+                  <li>Creates a planned approach to social media</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A planned social media content programme with designs, captions, reels and publishing support based on the agreed scope.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="meta-advertising">
+          <div class="work-service-number">05</div>
+          <div class="work-service-main">
+            <h3>Meta Advertising — Facebook & Instagram Ads</h3>
+            <p>
+              Reach potential customers through paid campaigns on Facebook
+              and Instagram. We help plan campaigns based on your business
+              objective, audience, location, offer and budget. From creative
+              preparation and campaign setup to lead forms, tracking and
+              ongoing optimisation, we focus on making your advertising
+              activity measurable and aligned with your goals.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Campaign strategy and objective selection</li>
+                  <li>Audience and location research</li>
+                  <li>Facebook and Instagram campaign setup</li>
+                  <li>Lead generation and enquiry campaigns</li>
+                  <li>Image, carousel and video ad creatives</li>
+                  <li>Retargeting campaign configuration</li>
+                  <li>Pixel and conversion tracking setup where suitable</li>
+                  <li>Campaign monitoring and optimisation</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Introduces your business to relevant audiences</li>
+                  <li>Promotes products, services and offers</li>
+                  <li>Creates opportunities to generate enquiries</li>
+                  <li>Supports local and wider audience targeting</li>
+                  <li>Helps measure campaign activity</li>
+                  <li>Allows campaigns to be improved over time</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A managed advertising campaign with agreed creatives, audience targeting, tracking and performance updates. Advertising spend is separate from management fees.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="google-advertising">
+          <div class="work-service-number">06</div>
+          <div class="work-service-main">
+            <h3>Google Advertising</h3>
+            <p>
+              Connect with people who are actively searching for products
+              and services like yours. We plan and manage Google Ads campaigns
+              using relevant keywords, campaign structures and location
+              targeting. Depending on your business goals, campaigns can focus
+              on search visibility, website visits, calls or enquiry
+              conversions. We also help configure measurement so campaign
+              performance can be reviewed.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Keyword research and search intent planning</li>
+                  <li>Google Search campaign setup</li>
+                  <li>Display campaign setup where suitable</li>
+                  <li>Ad copy and creative preparation</li>
+                  <li>Location and audience targeting</li>
+                  <li>Conversion tracking configuration</li>
+                  <li>Remarketing setup where suitable</li>
+                  <li>Campaign monitoring and optimisation</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Reaches customers searching for your services</li>
+                  <li>Promotes your business on relevant searches</li>
+                  <li>Supports calls and website enquiries</li>
+                  <li>Provides campaign measurement data</li>
+                  <li>Helps identify useful search terms</li>
+                  <li>Supports ongoing campaign improvements</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A Google Ads campaign structure, ad copy, targeting, tracking configuration and ongoing management. Advertising spend is separate.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="content-creation">
+          <div class="work-service-number">07</div>
+          <div class="work-service-main">
+            <h3>Video & Content Creation</h3>
+            <p>
+              Good content helps people understand your business and gives
+              them a reason to pay attention. We create visual and written
+              content for websites, social media, advertising and promotional
+              campaigns. Depending on the project, this can include creative
+              concepts, scripts, promotional videos, product-focused content,
+              reels, graphics and edited campaign assets.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Promotional and brand videos</li>
+                  <li>Instagram and Facebook reels</li>
+                  <li>Product and service videos</li>
+                  <li>Video concepts and script preparation</li>
+                  <li>Video editing and post-production</li>
+                  <li>Social media graphics and carousels</li>
+                  <li>Advertising creatives and campaign assets</li>
+                  <li>Website banners and promotional visuals</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Explains your products and services visually</li>
+                  <li>Creates content for multiple platforms</li>
+                  <li>Supports social media consistency</li>
+                  <li>Gives advertising campaigns creative material</li>
+                  <li>Communicates your brand story</li>
+                  <li>Helps present offers and launches clearly</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A set of agreed video, reel, graphic or written content assets prepared for your selected platforms.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="influencer-marketing">
+          <div class="work-service-number">08</div>
+          <div class="work-service-main">
+            <h3>Influencer Marketing</h3>
+            <p>
+              Creator collaborations can help businesses introduce products
+              and services to new communities. We help plan influencer
+              campaigns by understanding your audience, identifying relevant
+              creators, coordinating promotional requirements and managing
+              campaign communication. The focus is on choosing suitable
+              collaborations rather than simply selecting creators by
+              follower count.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Influencer and creator research</li>
+                  <li>Audience and content relevance review</li>
+                  <li>Creator shortlist preparation</li>
+                  <li>Collaboration and campaign coordination</li>
+                  <li>Promotional reel and content planning</li>
+                  <li>Brief and deliverable coordination</li>
+                  <li>Campaign follow-up and reporting</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Introduces your brand to creator audiences</li>
+                  <li>Creates opportunities for product discovery</li>
+                  <li>Supports launches and promotional campaigns</li>
+                  <li>Builds creator relationships</li>
+                  <li>Adds another channel to your marketing mix</li>
+                  <li>Provides content for campaign reuse when permitted</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> An influencer campaign plan, creator coordination and agreed promotional content deliverables. Creator fees and product costs are separate unless included in the proposal.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="crm-automation">
+          <div class="work-service-number">09</div>
+          <div class="work-service-main">
+            <h3>CRM & Business Process Automation</h3>
+            <p>
+              When enquiries arrive from different channels, it can become
+              difficult to track conversations, assign follow-ups and understand
+              where each opportunity stands. We help businesses organise
+              customer information and sales activities using CRM systems and
+              workflow automation. The setup can be tailored to your process,
+              team structure and communication requirements.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>CRM selection, configuration and setup</li>
+                  <li>Lead capture and centralised lead records</li>
+                  <li>Sales pipelines and deal stages</li>
+                  <li>Task assignment and follow-up reminders</li>
+                  <li>Automated email and workflow notifications</li>
+                  <li>WhatsApp and other integrations where supported</li>
+                  <li>Reports, dashboards and team processes</li>
+                  <li>Staff guidance and system support</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Organises enquiries in one system</li>
+                  <li>Makes lead status easier to track</li>
+                  <li>Reduces missed follow-ups</li>
+                  <li>Improves visibility across the sales process</li>
+                  <li>Helps teams follow consistent workflows</li>
+                  <li>Reduces repetitive manual tasks</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A configured CRM system with relevant modules, lead stages, workflows, reports and team guidance.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="customer-support">
+          <div class="work-service-number">10</div>
+          <div class="work-service-main">
+            <h3>Customer Support Services</h3>
+            <p>
+              Customer experience continues after a sale or enquiry. Our
+              customer support service helps businesses handle incoming
+              questions, provide information, coordinate requests and maintain
+              communication with customers. We can work according to agreed
+              support processes, communication channels, response guidelines
+              and escalation procedures.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Customer enquiry and query handling</li>
+                  <li>Email and chat support where agreed</li>
+                  <li>Order and delivery status assistance</li>
+                  <li>Product and service information support</li>
+                  <li>Complaint recording and escalation</li>
+                  <li>Customer follow-up communication</li>
+                  <li>Support records and activity reporting</li>
+                  <li>Coordination with your internal team</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Provides an organised support process</li>
+                  <li>Helps customers receive timely information</li>
+                  <li>Improves visibility of customer requests</li>
+                  <li>Supports post-sale communication</li>
+                  <li>Helps your team manage recurring queries</li>
+                  <li>Allows your business to focus on core operations</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> Customer support coverage based on agreed channels, working hours, responsibilities, escalation rules and reporting.</div>
+          </div>
+        </article>
+
+        <article class="work-service-card" id="telecalling">
+          <div class="work-service-number">11</div>
+          <div class="work-service-main">
+            <h3>Dedicated Telecalling Team</h3>
+            <p>
+              Businesses often need consistent communication with new leads,
+              existing customers and prospects. Our telecalling service
+              provides structured calling support for lead follow-ups,
+              appointment scheduling, customer outreach and sales
+              coordination. We work with your calling objectives, approved
+              scripts, lead information and reporting requirements.
+            </p>
+            <div class="work-service-columns">
+              <div>
+                <h4>What we provide</h4>
+                <ul>
+                  <li>Incoming lead follow-up calls</li>
+                  <li>Outbound prospect and customer calls</li>
+                  <li>Appointment and consultation scheduling</li>
+                  <li>Enquiry qualification based on your criteria</li>
+                  <li>Customer feedback and follow-up calls</li>
+                  <li>Sales team coordination</li>
+                  <li>Call outcome and callback records</li>
+                  <li>Calling activity reports</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it helps your business</h4>
+                <ul>
+                  <li>Helps respond to new leads promptly</li>
+                  <li>Creates a structured follow-up process</li>
+                  <li>Supports appointment booking</li>
+                  <li>Helps maintain customer communication</li>
+                  <li>Provides visibility into calling activity</li>
+                  <li>Extends your team's outreach capacity</li>
+                </ul>
+              </div>
+            </div>
+            <div class="work-service-result"><strong>Typical deliverable:</strong> A dedicated calling workflow with agreed calling hours, scripts, lead handling, callback process and reporting.</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL BRANDING -->
+  <section class="work-branding">
+    <div class="work-container work-branding-layout">
+      <div class="work-branding-visual">
+        <small>ONE CONNECTED BRAND EXPERIENCE</small>
+        <h3>Your Brand Should Look Consistent Everywhere.</h3>
+        <div class="work-branding-swatches">
+          <span style="background:#a5f36c"></span>
+          <span style="background:#183e29"></span>
+          <span style="background:#f1e8d8"></span>
+          <span style="background:#6d9e84"></span>
+          <span style="background:#253b32"></span>
+        </div>
+      </div>
+
+      <div class="work-branding-copy">
+        <div class="work-eyebrow">Beyond Logo Design</div>
+        <h3>Complete Branding for Your Business</h3>
+        <p>
+          We connect your visual identity with your website, social media
+          presence and marketing materials. Instead of treating every design
+          as a separate activity, we help create a consistent brand experience
+          from the first time a customer discovers your business to the moment
+          they contact you.
+        </p>
+        <p>
+          This can include brand identity development, website design,
+          social media profile branding, post templates, reels, advertising
+          creatives, promotional materials and ongoing content support.
+        </p>
+        <div class="work-branding-points">
+          <div class="work-branding-point">Logo & Brand Identity</div>
+          <div class="work-branding-point">Website Design</div>
+          <div class="work-branding-point">Social Media Setup</div>
+          <div class="work-branding-point">Post & Reel Designs</div>
+          <div class="work-branding-point">Marketing Creatives</div>
+          <div class="work-branding-point">Digital Advertising</div>
+          <div class="work-branding-point">Brand Guidelines</div>
+          <div class="work-branding-point">Ongoing Brand Support</div>
+        </div>
+        <p style="font-size:13px;margin-top:20px;">
+          The exact combination of deliverables is planned according to your
+          business requirements and selected package.
+        </p>
+        <a class="work-btn" href="#enquiry">Build My Brand ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA AND CONTENT WORK -->
+  <section class="work-content">
+    <div class="work-container">
+      <div class="work-section-heading">
+        <div class="work-eyebrow">Creative Portfolio</div>
+        <h2>Social Media, Advertising & Content Samples</h2>
+        <p>
+          Content is an important part of how customers discover and
+          understand a brand. Explore selected promotional reels and
+          campaign content shared through our social media work.
+        </p>
+      </div>
+
+      <div class="work-sample-grid">
+        <article class="work-sample-card">
+          <div>
+            <small>01 · Social Media</small>
+            <h3>Social Media Content</h3>
+            <p>Content planning, branded posts, carousel designs, stories and reels created to communicate a business's products and services.</p>
+          </div>
+          <a href="#social-media">Explore Social Media Service ↗</a>
+        </article>
+
+        <article class="work-sample-card">
+          <div>
+            <small>02 · Advertising</small>
+            <h3>Promotional Ad Creatives</h3>
+            <p>Video and graphic content prepared for promotional campaigns, product awareness, lead generation and business offers.</p>
+          </div>
+          <a href="#meta-advertising">Explore Advertising Service ↗</a>
+        </article>
+
+        <article class="work-sample-card">
+          <div>
+            <small>03 · Creator Campaigns</small>
+            <h3>Influencer Collaborations</h3>
+            <p>Creator-led promotional content and collaborations that help businesses reach relevant audiences through social platforms.</p>
+          </div>
+          <a href="#influencer-marketing">Explore Influencer Marketing ↗</a>
+        </article>
+      </div>
+
+      <div class="work-section-heading" style="margin-top:75px;margin-bottom:25px;">
+        <div class="work-eyebrow">Instagram Reels</div>
+        <h2 style="font-size:32px;">Selected Video Work</h2>
+        <p>Watch selected reels and promotional videos. Instagram may ask you to open the original post.</p>
+      </div>
+
+      <div class="work-reels">
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DVu6rErAd09/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/DVu6rErAd09/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DI_d9GSyuGh/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/DI_d9GSyuGh/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/C_iNVxHPVd4/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/C_iNVxHPVd4/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIxkbtxRaE_/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/DIxkbtxRaE_/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfL0xobDfzr/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/DfL0xobDfzr/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DeMvU37jzjf/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/DeMvU37jzjf/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+      </div>
+
+      <div class="work-section-heading" style="margin-top:75px;margin-bottom:20px;">
+        <div class="work-eyebrow">Micro-Influencer Campaigns</div>
+        <h2 style="font-size:32px;">Creator Content</h2>
+        <p>Selected creator and micro-influencer campaign content.</p>
+      </div>
+
+      <div class="work-reels">
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdeFEfnTYIe/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/DdeFEfnTYIe/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dcle9WhJpPj/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/Dcle9WhJpPj/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DcTlxSGTLDl/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/DcTlxSGTLDl/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+
+        <div class="work-reel">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dd3KmLAhpud/" data-instgrm-version="14"></blockquote>
+          <a class="work-reel-link" href="https://www.instagram.com/reel/Dd3KmLAhpud/" target="_blank" rel="noopener">View Original Reel ↗</a>
+        </div>
+      </div>
+
+      <div class="work-section-heading" style="margin-top:75px;margin-bottom:20px;">
+        <div class="work-eyebrow">Creator Network</div>
+        <h2 style="font-size:32px;">Influencers We've Worked With</h2>
+        <p>Explore the creator profiles associated with our influencer campaign work.</p>
+      </div>
+
+      <div class="work-influencers">
+        <a href="https://www.instagram.com/sathishkumardsatz/" target="_blank" rel="noopener">Sathish Kumar ↗</a>
+        <a href="https://www.instagram.com/velujazz/" target="_blank" rel="noopener">Velu Jazz ↗</a>
+        <a href="https://www.instagram.com/iam_pami/" target="_blank" rel="noopener">Pami ↗</a>
+        <a href="https://www.instagram.com/itznaga_raj/" target="_blank" rel="noopener">Naga Raj ↗</a>
+        <a href="https://www.instagram.com/logi_the_queen/" target="_blank" rel="noopener">Logi The Queen ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER SUPPORT AND TELECALLING -->
+  <section class="work-operations">
+    <div class="work-container">
+      <div class="work-section-heading">
+        <div class="work-eyebrow">Beyond Digital Marketing</div>
+        <h2>We Also Support Your Daily Business Operations</h2>
+        <p>
+          Building a business is not only about attracting customers.
+          Businesses also need organised communication, lead follow-ups
+          and customer assistance. We provide additional operational
+          support based on your business requirements.
+        </p>
+      </div>
+
+      <div class="work-operations-grid">
+        <article class="work-operation-card">
+          <div class="work-operation-icon">☎</div>
+          <h3>Lead Follow-up Calls</h3>
+          <p>
+            Follow up with incoming enquiries, understand customer
+            requirements, record responses and coordinate the next step
+            with your sales team.
+          </p>
+        </article>
+
+        <article class="work-operation-card">
+          <div class="work-operation-icon">◎</div>
+          <h3>Customer Query Handling</h3>
+          <p>
+            Help customers with product, service and order-related questions
+            through the agreed communication channels and support process.
+          </p>
+        </article>
+
+        <article class="work-operation-card">
+          <div class="work-operation-icon">▣</div>
+          <h3>Appointment Scheduling</h3>
+          <p>
+            Coordinate consultations, callbacks, appointments and customer
+            schedules to help your team manage conversations efficiently.
+          </p>
+        </article>
+
+        <article class="work-operation-card">
+          <div class="work-operation-icon">↗</div>
+          <h3>Sales Coordination</h3>
+          <p>
+            Assist with prospect communication, enquiry status updates,
+            callback records and coordination between your business and
+            potential customers.
+          </p>
+        </article>
+
+        <article class="work-operation-card">
+          <div class="work-operation-icon">✉</div>
+          <h3>Customer Communication</h3>
+          <p>
+            Support customer updates, follow-up messages and post-sale
+            communication according to your business's approved process.
+          </p>
+        </article>
+
+        <article class="work-operation-card">
+          <div class="work-operation-icon">▤</div>
+          <h3>CRM-Based Tracking</h3>
+          <p>
+            Organise lead details, calling outcomes, customer requests
+            and follow-up tasks through a structured CRM workflow where
+            configured.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETE SOLUTION -->
+  <section class="work-solution">
+    <div class="work-container">
+      <div class="work-section-heading">
+        <div class="work-eyebrow">One Connected Business Partner</div>
+        <h2>From Starting Your Brand to Managing Customer Growth</h2>
+        <p>
+          Instead of coordinating multiple providers for every activity,
+          you can work with one team for your brand identity, digital
+          presence, marketing and customer operations.
+        </p>
+      </div>
+
+      <div class="work-solution-steps">
+        <article class="work-solution-step">
+          <span>01</span>
+          <h3>Build Your Identity</h3>
+          <p>Brand strategy, logo, visual identity and business presentation.</p>
+        </article>
+
+        <article class="work-solution-step">
+          <span>02</span>
+          <h3>Establish Your Presence</h3>
+          <p>Website, ecommerce store, social profiles and business content.</p>
+        </article>
+
+        <article class="work-solution-step">
+          <span>03</span>
+          <h3>Attract Customers</h3>
+          <p>Social media, Google Ads, Meta Ads, video and influencer campaigns.</p>
+        </article>
+
+        <article class="work-solution-step">
+          <span>04</span>
+          <h3>Manage & Support</h3>
+          <p>CRM, lead follow-ups, telecalling and customer support.</p>
+        </article>
+      </div>
+
+      <a href="#enquiry" class="work-btn">Plan Your Business Growth ↗</a>
+    </div>
+  </section>
+
+  <!-- ENQUIRY FORM -->
+  <section class="work-enquiry" id="enquiry">
+    <div class="work-container work-enquiry-layout">
+      <div class="work-enquiry-copy">
+        <div class="work-eyebrow">Let's Work Together</div>
+        <h2>Tell Us What Your Business Needs.</h2>
+        <p>
+          Whether you need a new website, complete branding, social media
+          management, advertising, CRM automation or a dedicated customer
+          support team, tell us about your requirements.
+        </p>
+        <p>
+          You can enquire about one service or combine multiple services
+          into a complete business solution. Our team can understand your
+          requirements and discuss a suitable approach.
+        </p>
+        <div class="work-enquiry-note">
+          <strong>Not sure which service you need?</strong><br>
+          Describe your business and your current challenge. We can help
+          identify the services that may be suitable for your requirements.
+        </div>
+      </div>
+
+      <form class="work-form" id="workEnquiryForm">
+        <h3>Project Enquiry</h3>
+        <div class="work-form-intro">Share a few details and we'll get in touch with you.</div>
+
+        <div class="work-form-grid">
+          <div class="work-field">
+            <label for="workName">Your Name *</label>
+            <input type="text" id="workName" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="work-field">
+            <label for="workBusiness">Business Name *</label>
+            <input type="text" id="workBusiness" name="business" placeholder="Your business name" required>
+          </div>
+
+          <div class="work-field">
+            <label for="workPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="workPhone" name="phone" placeholder="Your contact number" required>
+          </div>
+
+          <div class="work-field">
+            <label for="workEmail">Email Address</label>
+            <input type="email" id="workEmail" name="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="work-field">
+          <label for="workService">What services are you interested in? *</label>
+          <select id="workService" name="service" required>
+            <option value="">Select a service</option>
+            <option value="Website Development">Website Development</option>
+            <option value="Ecommerce Development">Ecommerce Development</option>
+            <option value="Complete Branding & Identity">Complete Branding & Identity</option>
+            <option value="Social Media Management">Social Media Management</option>
+            <option value="Meta Advertising">Meta Advertising</option>
+            <option value="Google Advertising">Google Advertising</option>
+            <option value="Video & Content Creation">Video & Content Creation</option>
+            <option value="Influencer Marketing">Influencer Marketing</option>
+            <option value="CRM & Automation">CRM & Automation</option>
+            <option value="Customer Support">Customer Support</option>
+            <option value="Telecalling Team">Telecalling Team</option>
+            <option value="Complete Business Growth Solution">Complete Business Growth Solution</option>
+            <option value="Multiple Services">Multiple Services</option>
+            <option value="Not Sure - Need Consultation">Not Sure - Need Consultation</option>
+          </select>
+        </div>
+
+        <div class="work-field">
+          <label for="workBudget">Estimated Budget</label>
+          <select id="workBudget" name="budget">
+            <option value="">Select your estimated budget</option>
+            <option value="Below ₹10,000">Below ₹10,000</option>
+            <option value="₹10,000 - ₹25,000">₹10,000 - ₹25,000</option>
+            <option value="₹25,000 - ₹50,000">₹25,000 - ₹50,000</option>
+            <option value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,000</option>
+            <option value="₹1,00,000+">₹1,00,000+</option>
+            <option value="Need consultation">Need consultation</option>
+          </select>
+        </div>
+
+        <div class="work-field">
+          <label for="workMessage">Tell Us About Your Requirements</label>
+          <textarea id="workMessage" name="message" placeholder="Describe your business, what you need, your goals and any specific requirements..."></textarea>
+        </div>
+
+        <button class="work-btn" id="workSubmitButton" type="submit">Submit Project Enquiry ↗</button>
+        <div class="work-form-status" id="workFormStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<%- include("partials/footer") %>
+<%- include("partials/floatingButtons") %>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+
+<script>
+  // Existing contact API integration
+  (function () {
+    const form = document.getElementById("workEnquiryForm");
+    const status = document.getElementById("workFormStatus");
+    const button = document.getElementById("workSubmitButton");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      status.className = "work-form-status";
+      status.textContent = "";
+      button.disabled = true;
+      button.textContent = "Submitting...";
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.errors && result.errors.length
+              ? result.errors.join(" ")
+              : "Unable to submit your enquiry. Please try again."
+          );
+        }
+
+        status.className = "work-form-status success";
+        status.textContent = "Thank you! Your enquiry has been submitted successfully. Our team will contact you.";
+        form.reset();
+
+      } catch (error) {
+        status.className = "work-form-status error";
+        status.textContent = error.message || "Something went wrong. Please try again.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit Project Enquiry ↗";
+      }
+    });
+  })();
+
+  // Re-process Instagram embeds after the page loads
+  window.addEventListener("load", function () {
+    if (window.instgrm && window.instgrm.Embeds) {
+      window.instgrm.Embeds.process();
+    }
+  });
+</script>
+
+</body>
+</html>

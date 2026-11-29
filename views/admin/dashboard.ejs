@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Green Parrot Solutions</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #26332b;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #123c2b;
+      color: white;
+      padding: 30px 20px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .brand span {
+      color: #7ed957;
+    }
+
+    .sidebar small {
+      color: #c1d3c7;
+    }
+
+    .nav-title {
+      margin: 40px 0 15px;
+      color: #9db8a7;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-item {
+      display: block;
+      padding: 13px 14px;
+      margin-bottom: 7px;
+      border-radius: 7px;
+      color: #e4eee7;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      background: #24583e;
+      color: white;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .topbar p {
+      color: #718078;
+      font-size: 14px;
+    }
+
+    .logout {
+      background: #fff;
+      border: 1px solid #dce5df;
+      padding: 11px 18px;
+      border-radius: 7px;
+      color: #26332b;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .logout:hover {
+      background: #f0f5f1;
+    }
+
+    .welcome {
+      background: #174b34;
+      color: white;
+      padding: 28px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .welcome h2 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #d5e7da;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .section-heading {
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 23px;
+      border: 1px solid #e6ece8;
+      border-radius: 10px;
+      min-height: 145px;
+    }
+
+    .card-icon {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #718078;
+      line-height: 1.5;
+    }
+
+    .status {
+      margin-top: 30px;
+      padding: 18px;
+      background: white;
+      border: 1px solid #e6ece8;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #607067;
+    }
+
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 20px;
+      }
+
+      .nav-title {
+        margin-top: 22px;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">GREEN <span>PARROT</span></div>
+    <small>Solutions Admin Panel</small>
+
+    <div class="nav-title">Main Menu</div>
+
+    <a href="/admin/dashboard" class="nav-item active">🏠 Dashboard</a>
+    <a href="#website" class="nav-item">🌐 Website Content</a>
+    <a href="/admin/clients" class="nav-item">🤝 Our Clients</a>
+    <a href="#portfolio" class="nav-item">💻 Portfolio</a>
+    <a href="#team" class="nav-item">👥 Team Members</a>
+    <a href="#influencers" class="nav-item">⭐ Influencers</a>
+    <a href="#services" class="nav-item">🛠 Services</a>
+    <a href="#testimonials" class="nav-item">💬 Testimonials</a>
+    <a href="#blog" class="nav-item">📝 Blog Posts</a>
+    <a href="#enquiries" class="nav-item">📩 Enquiries</a>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Manage your Green Parrot Solutions website.</p>
+      </div>
+
+      <form action="/admin/logout" method="POST">
+        <button type="submit" class="logout">Log Out</button>
+      </form>
+    </div>
+
+    <section class="welcome">
+      <h2>Welcome to your Admin Panel 👋</h2>
+      <p>
+        Manage website content, clients, projects, team members,
+        influencers, services, testimonials and enquiries from one place.
+      </p>
+    </section>
+
+    <h2 class="section-heading">Website Management</h2>
+
+    <div class="cards">
+
+      <div class="card" id="website">
+        <div class="card-icon">🌐</div>
+        <h3>Website Content</h3>
+        <p>Manage homepage, about page, contact details and website images.</p>
+      </div>
+
+      <div class="card" id="clients">
+        <div class="card-icon">🤝</div>
+        <h3>Our Clients</h3>
+        <p>Add client logos, descriptions, information and individual pages.</p>
+      </div>
+
+      <div class="card" id="portfolio">
+        <div class="card-icon">💻</div>
+        <h3>Portfolio Projects</h3>
+        <p>Manage projects, screenshots, descriptions and website links.</p>
+      </div>
+
+      <div class="card" id="team">
+        <div class="card-icon">👥</div>
+        <h3>Team Members</h3>
+        <p>Add team profiles, photos, roles, biographies and social links.</p>
+      </div>
+
+      <div class="card" id="influencers">
+        <div class="card-icon">⭐</div>
+        <h3>Influencer Management</h3>
+        <p>Manage influencer profiles, images and homepage display.</p>
+      </div>
+
+      <div class="card" id="services">
+        <div class="card-icon">🛠</div>
+        <h3>Services</h3>
+        <p>Manage service descriptions, images and service page content.</p>
+      </div>
+
+      <div class="card" id="testimonials">
+        <div class="card-icon">💬</div>
+        <h3>Testimonials</h3>
+        <p>Manage customer reviews and testimonials displayed on your website.</p>
+      </div>
+
+      <div class="card" id="blog">
+        <div class="card-icon">📝</div>
+        <h3>Blog Management</h3>
+        <p>Create, edit and publish blog articles.</p>
+      </div>
+
+      <div class="card" id="enquiries">
+        <div class="card-icon">📩</div>
+        <h3>Customer Enquiries</h3>
+        <p>View and manage enquiries received through your website.</p>
+      </div>
+
+    </div>
+
+    <div class="status">
+      <strong>Admin account:</strong>
+      <%= admin.email || "Administrator" %>
+      <br><br>
+      Content management modules will be connected to your database step by step.
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>

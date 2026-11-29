@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= service.title %> | Green Parrot Solutions</title>
+  <meta name="description" content="<%= service.description %>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/components.css">
+
+  <style>
+    .service-page {
+      background: #080d0b;
+      color: #f5f8f6;
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    .service-container {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .service-hero {
+      min-height: 690px;
+      padding: 175px 0 110px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 85% 40%, rgba(48, 190, 94, .20), transparent 35%),
+        radial-gradient(ellipse at 15% 85%, rgba(22, 105, 64, .17), transparent 40%),
+        linear-gradient(135deg, #080d0b, #101d16);
+    }
+
+    .service-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .12;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .service-hero::after {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      right: -180px;
+      top: 100px;
+      border: 1px solid rgba(125, 232, 155, .12);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 55px rgba(125, 232, 155, .025),
+        0 0 0 110px rgba(125, 232, 155, .02);
+    }
+
+    .service-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #9be7ad;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .service-eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: #83e29a;
+    }
+
+    .service-hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(43px, 7vw, 82px);
+      line-height: 1.07;
+      letter-spacing: -3px;
+      max-width: 900px;
+      margin: 0 0 28px;
+      font-weight: 800;
+    }
+
+    .service-hero h1 span {
+      color: #83e29a;
+    }
+
+    .service-hero-description {
+      max-width: 720px;
+      color: #b8c8bf;
+      font-size: 18px;
+      line-height: 1.9;
+      margin-bottom: 38px;
+    }
+
+    .service-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .service-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 27px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: .3s ease;
+    }
+
+    .service-btn.primary {
+      background: #83e29a;
+      color: #07120b;
+      box-shadow: 0 10px 35px rgba(76, 210, 112, .16);
+    }
+
+    .service-btn.secondary {
+      border: 1px solid rgba(255,255,255,.22);
+      color: white;
+      background: rgba(255,255,255,.035);
+    }
+
+    .service-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .service-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 65px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .service-stat {
+      color: #a8b9ae;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .service-stat::before {
+      content: "✓";
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      background: rgba(131,226,154,.12);
+      border-radius: 50%;
+      color: #83e29a;
+      font-weight: 800;
+    }
+
+    .service-section {
+      padding: 110px 0;
+      position: relative;
+    }
+
+    .service-section.light {
+      background: #f3f7f3;
+      color: #101a14;
+    }
+
+    .service-section.dark {
+      background: #0d1511;
+      color: #f5f8f6;
+    }
+
+    .service-section-heading {
+      max-width: 760px;
+      margin-bottom: 55px;
+    }
+
+    .service-label {
+      display: block;
+      color: #35a85a;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 17px;
+    }
+
+    .dark .service-label {
+      color: #83e29a;
+    }
+
+    .service-heading {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(32px, 4.5vw, 53px);
+      line-height: 1.17;
+      letter-spacing: -1.5px;
+      margin: 0 0 20px;
+      font-weight: 800;
+    }
+
+    .service-intro {
+      max-width: 740px;
+      line-height: 1.9;
+      color: #66746b;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .dark .service-intro {
+      color: #a5b5aa;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 34px;
+      border: 1px solid #e0e9e2;
+      border-radius: 22px;
+      background: #fff;
+      transition: .35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      border-color: #9dd9aa;
+      box-shadow: 0 20px 45px rgba(20,50,30,.09);
+    }
+
+    .dark .service-card {
+      background: #121f18;
+      border-color: rgba(151, 192, 163, .13);
+    }
+
+    .dark .service-card:hover {
+      border-color: rgba(131,226,154,.45);
+      box-shadow: 0 20px 45px rgba(0,0,0,.2);
+    }
+
+    .service-number {
+      color: #39a85b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .dark .service-number {
+      color: #83e29a;
+    }
+
+    .service-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 20px;
+      line-height: 1.4;
+      margin: 0 0 15px;
+      font-weight: 800;
+    }
+
+    .service-card p {
+      color: #68766c;
+      line-height: 1.85;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .dark .service-card p {
+      color: #a5b5aa;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      right: -60px;
+      bottom: -65px;
+      border-radius: 50%;
+      background: rgba(62, 177, 93, .07);
+      transition: .3s;
+    }
+
+    .service-card:hover::after {
+      transform: scale(2);
+    }
+
+    .service-benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-benefit-grid .service-card {
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .service-benefit-icon {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(131,226,154,.12);
+      display: grid;
+      place-items: center;
+      color: #83e29a;
+      font-size: 21px;
+    }
+
+    .service-process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-process .service-card {
+      padding: 27px;
+    }
+
+    .service-process .service-number {
+      font-size: 25px;
+      margin-bottom: 24px;
+    }
+
+    .service-process .service-number::first-letter {
+      color: #39a85b;
+    }
+
+    .service-cta {
+      padding: 110px 24px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(42,145,73,.23), transparent 65%),
+        #080d0b;
+    }
+
+    .service-cta .service-container {
+      max-width: 850px;
+    }
+
+    .service-cta .service-label {
+      margin-bottom: 20px;
+    }
+
+    .service-cta h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin: 0 auto 22px;
+    }
+
+    .service-cta p {
+      color: #aabbb0;
+      line-height: 1.9;
+      margin: 0 auto 35px;
+      max-width: 650px;
+    }
+
+    @media(max-width: 900px) {
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 600px) {
+      .service-container {
+        width: min(100% - 36px, 1160px);
+      }
+
+      .service-hero {
+        min-height: auto;
+        padding: 145px 0 75px;
+      }
+
+      .service-hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .service-hero-description {
+        font-size: 16px;
+      }
+
+      .service-stats {
+        gap: 16px;
+        margin-top: 45px;
+      }
+
+      .service-section {
+        padding: 75px 0;
+      }
+
+      .service-grid,
+      .service-process,
+      .service-benefit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        padding: 27px;
+      }
+
+      .service-cta {
+        padding: 80px 18px;
+      }
+
+      .service-actions {
+        flex-direction: column;
+      }
+
+      .service-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="service-page">
+
+    <%- include('partials/header') %>
+
+    <main>
+
+      <section class="service-hero">
+        <div class="service-container">
+
+          <div class="service-eyebrow">
+            GREEN PARROT SOLUTIONS / OUR SERVICES
+          </div>
+
+          <h1><%= service.heading %></h1>
+
+          <p class="service-hero-description">
+            <%= service.description %>
+          </p>
+
+          <div class="service-actions">
+            <a href="/contact" class="service-btn primary">
+              Discuss Your Project <span>→</span>
+            </a>
+
+            <a href="/#services" class="service-btn secondary">
+              Explore All Services
+            </a>
+          </div>
+
+          <div class="service-stats">
+            <div class="service-stat">Strategy-led solutions</div>
+            <div class="service-stat">Creative execution</div>
+            <div class="service-stat">Business-focused approach</div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <section class="service-section light">
+        <div class="service-container">
+
+          <div class="service-section-heading">
+            <span class="service-label">WHAT WE DO</span>
+
+            <h2 class="service-heading">
+              <%= service.introTitle %>
+            </h2>
+
+            <p class="service-intro">
+              <%= service.intro %>
+            </p>
+          </div>
+
+          <div class="service-grid">
+
+            <% service.offerings.forEach((item, index) => { %>
+
+              <article class="service-card">
+                <div class="service-number">
+                  0<%= index + 1 %> / OUR CAPABILITIES
+                </div>
+
+                <h3><%= item.title %></h3>
+
+                <p><%= item.description %></p>
+              </article>
+
+            <% }) %>
+
+          </div>
+        </div>
+      </section>
+
+
+      <section class="service-section dark">
+        <div class="service-container">
+
+          <div class="service-section-heading">
+            <span class="service-label">THE VALUE WE CREATE</span>
+
+            <h2 class="service-heading">
+              More than a service. A solution built around your business.
+            </h2>
+
+            <p class="service-intro">
+              We combine strategy, creativity and technology to help businesses
+              build stronger customer relationships, improve operations and
+              achieve meaningful growth.
+            </p>
+          </div>
+
+          <div class="service-benefit-grid">
+
+            <% service.benefits.forEach((item, index) => { %>
+
+              <article class="service-card">
+
+                <div class="service-benefit-icon">✓</div>
+
+                <div>
+                  <div class="service-number">
+                    BENEFIT 0<%= index + 1 %>
+                  </div>
+
+                  <h3><%= item.title %></h3>
+
+                  <p><%= item.description %></p>
+                </div>
+
+              </article>
+
+            <% }) %>
+
+          </div>
+        </div>
+      </section>
+
+
+      <section class="service-section light">
+        <div class="service-container">
+
+          <div class="service-section-heading">
+            <span class="service-label">HOW WE WORK</span>
+
+            <h2 class="service-heading">
+              A clear process. From your idea to execution.
+            </h2>
+
+            <p class="service-intro">
+              Every project follows a structured approach designed to
+              understand your requirements, plan the right solution and
+              deliver work that supports your business goals.
+            </p>
+          </div>
+
+          <div class="service-process">
+
+            <% service.process.forEach((item, index) => { %>
+
+              <article class="service-card">
+
+                <div class="service-number">
+                  0<%= index + 1 %>
+                </div>
+
+                <h3><%= item.title %></h3>
+
+                <p><%= item.description %></p>
+
+              </article>
+
+            <% }) %>
+
+          </div>
+        </div>
+      </section>
+
+
+      <section class="service-cta">
+        <div class="service-container">
+
+          <span class="service-label">LET'S BUILD SOMETHING GREAT</span>
+
+          <h2>
+            Ready to take your business forward with <%= service.title %>?
+          </h2>
+
+          <p>
+            Tell us about your business, your goals and what you want to achieve.
+            Our team will help you identify the right solution and plan the next step.
+          </p>
+
+          <a href="/contact" class="service-btn primary">
+            Start a Conversation →
+          </a>
+
+        </div>
+      </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/floatingButtons') %>
+    <%- include('partials/serviceModal') %>
+
+  </div>
+</body>
+</html>

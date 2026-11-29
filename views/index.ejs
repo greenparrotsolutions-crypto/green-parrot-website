@@ -1,285 +1,2084 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green Parrot Solutions | Digital Marketing, Websites &amp; Business Growth</title>
-  <meta name="description" content="Green Parrot Solutions helps businesses grow with website development, branding, social media, Meta Ads, Google Ads, video content, influencer marketing and CRM solutions." />
-  <link rel="canonical" href="https://www.greenparrotsolutions.com/" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta property="og:title" content="Green Parrot Solutions | Digital Marketing, Websites & Business Growth" />
-  <meta property="og:description" content="We help businesses build their brand, attract the right audience, generate leads and grow with smart digital solutions." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.greenparrotsolutions.com/" />
+  <title>Green Parrot Solutions | Technology. Creativity. Growth.</title>
+  <meta name="description" content="We build websites, digital marketing systems, brands and CRM solutions that help businesses grow.">
+  <link rel="canonical" href="https://www.greenparrotsolutions.com/">
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Green Parrot Solutions" />
-  <meta name="twitter:description" content="Ideas. Strategy. Technology. Growth." />
+  <meta property="og:title" content="Green Parrot Solutions | Digital Growth Partner">
+  <meta property="og:description" content="Technology, creativity and digital growth systems for ambitious businesses.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.greenparrotsolutions.com/">
+  <meta name="theme-color" content="#07120e">
 
-<link rel="icon" href="/favicon/favicon.ico" />
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon/favicon-192.png" />
-<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/style.css" />
-  <link rel="stylesheet" href="/css/responsive.css" />
-  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/components.css">
+
+  <style>
+    /* ==================================================
+       GREEN PARROT SOLUTIONS — PREMIUM DIGITAL EXPERIENCE
+    ================================================== */
+
+    .gp-home {
+      --dark: #06120c;
+      --dark2: #0a1b12;
+      --panel: #10271a;
+      --green: #29e58c;
+      --lime: #b9ff72;
+      --white: #f5fff8;
+      --muted: #a1b5a7;
+      --line: rgba(255,255,255,.11);
+      --light: #f3f8f4;
+      font-family: "DM Sans", sans-serif;
+      color: #17251d;
+      background: #fff;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .gp-home *,
+    .gp-home *::before,
+    .gp-home *::after {
+      box-sizing: border-box;
+    }
+
+    .gp-home a {
+      text-decoration: none;
+    }
+
+    .gp-home img {
+      max-width: 100%;
+    }
+
+    .gp-container {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gp-section {
+      position: relative;
+      padding: 105px 0;
+      overflow: hidden;
+    }
+
+    .gp-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #10a967;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    .gp-eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    .gp-heading {
+      max-width: 740px;
+      margin-bottom: 48px;
+    }
+
+    .gp-heading h2 {
+      margin: 16px 0;
+      color: #10251a;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(34px, 4.5vw, 55px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -2px;
+    }
+
+    .gp-heading p {
+      max-width: 620px;
+      margin: 0;
+      color: #74867a;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .gp-green {
+      color: #12b970;
+    }
+
+    .gp-dark-green {
+      color: var(--lime);
+    }
+
+    .gp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 53px;
+      padding: 0 25px;
+      border: 1px solid transparent;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .3s ease;
+    }
+
+    .gp-btn-primary {
+      color: #06150d !important;
+      background: linear-gradient(120deg, #b9ff72, #29e58c);
+      box-shadow: 0 8px 28px rgba(41,229,140,.15);
+    }
+
+    .gp-btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(41,229,140,.28);
+    }
+
+    .gp-btn-outline {
+      color: #fff !important;
+      border-color: rgba(255,255,255,.24);
+      background: rgba(255,255,255,.055);
+      backdrop-filter: blur(10px);
+    }
+
+    .gp-btn-outline:hover {
+      color: var(--lime) !important;
+      border-color: var(--green);
+      transform: translateY(-4px);
+    }
+
+    /* GLOBAL BACKGROUND ANIMATION */
+
+    .gp-bg-effects {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .gp-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(41,229,140,.12);
+      filter: blur(100px);
+      animation: gpGlowMove 14s ease-in-out infinite alternate;
+    }
+
+    .gp-glow-one {
+      top: -180px;
+      left: -150px;
+    }
+
+    .gp-glow-two {
+      right: -180px;
+      bottom: -170px;
+      background: rgba(185,255,114,.09);
+      animation-delay: -6s;
+    }
+
+    .gp-grid-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .10;
+      background-image:
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    }
+
+    .gp-particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 15px rgba(41,229,140,.8);
+      opacity: .65;
+      animation: gpParticle 9s ease-in-out infinite;
+    }
+
+    .gp-particle:nth-child(2) { left: 15%; top: 35%; animation-delay: -2s; }
+    .gp-particle:nth-child(3) { left: 75%; top: 25%; animation-delay: -4s; }
+    .gp-particle:nth-child(4) { left: 88%; top: 70%; animation-delay: -1s; }
+    .gp-particle:nth-child(5) { left: 40%; top: 85%; animation-delay: -5s; }
+
+    @keyframes gpGlowMove {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(100px,80px) scale(1.25); }
+    }
+
+    @keyframes gpParticle {
+      0%,100% { transform: translateY(0); opacity: .25; }
+      50% { transform: translateY(-45px); opacity: .9; }
+    }
+
+    /* HERO */
+
+    .gp-hero {
+      position: relative;
+      min-height: 730px;
+      display: flex;
+      align-items: center;
+      padding: 155px 0 100px;
+      color: #fff;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .gp-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .gp-hero-copy {
+      max-width: 660px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .gp-hero-copy .gp-eyebrow {
+      color: var(--lime);
+    }
+
+    .gp-hero-copy h1 {
+      margin: 25px 0;
+      color: #fff;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(48px, 6vw, 78px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -4px;
+    }
+
+    .gp-hero-copy h1 span {
+      display: block;
+      color: var(--green);
+      text-shadow: 0 0 40px rgba(41,229,140,.18);
+    }
+
+    .gp-hero-copy > p {
+      max-width: 550px;
+      color: #a9bdb0;
+      font-size: 15px;
+      line-height: 1.95;
+    }
+
+    .gp-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .gp-hero-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 35px;
+      color: #b8cabe;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .gp-hero-note span::before {
+      content: "✳";
+      margin-right: 8px;
+      color: var(--green);
+    }
+
+    /* HERO VISUAL */
+
+    .gp-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+    }
+
+    .gp-orbit {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(41,229,140,.17);
+      border-radius: 50%;
+      animation: gpOrbit 35s linear infinite;
+    }
+
+    .gp-orbit::before,
+    .gp-orbit::after {
+      position: absolute;
+      inset: 38px;
+      content: "";
+      border: 1px solid rgba(41,229,140,.12);
+      border-radius: 50%;
+    }
+
+    .gp-orbit::after {
+      inset: 85px;
+    }
+
+    @keyframes gpOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    .gp-control-panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 25px;
+      background: linear-gradient(145deg, rgba(22,58,38,.88), rgba(7,24,15,.94));
+      box-shadow: 0 35px 100px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.08);
+      backdrop-filter: blur(25px);
+      transform: rotate(-2deg);
+      animation: gpPanelFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes gpPanelFloat {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(0deg); }
+    }
+
+    .gp-panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gp-panel-top strong {
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .gp-live {
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .gp-panel-metrics {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .gp-panel-metric {
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .gp-panel-metric small {
+      display: block;
+      color: #9aafa1;
+      font-size: 10px;
+    }
+
+    .gp-panel-metric strong {
+      display: block;
+      margin-top: 8px;
+      color: #fff;
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+    }
+
+    .gp-panel-metric em {
+      color: var(--green);
+      font-size: 10px;
+      font-style: normal;
+    }
+
+    .gp-panel-bottom {
+      padding: 17px;
+      border: 1px solid rgba(41,229,140,.17);
+      border-radius: 13px;
+      background: rgba(41,229,140,.06);
+    }
+
+    .gp-panel-bottom small {
+      color: #a9bdb0;
+      font-size: 10px;
+    }
+
+    .gp-progress {
+      height: 6px;
+      margin-top: 13px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255,255,255,.10);
+    }
+
+    .gp-progress span {
+      display: block;
+      width: 78%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg,#15b86d,#b9ff72);
+      animation: gpProgress 2s ease both;
+    }
+
+    @keyframes gpProgress {
+      from { width: 0; }
+      to { width: 78%; }
+    }
+
+    .gp-float-card {
+      position: absolute;
+      z-index: 4;
+      padding: 14px 18px;
+      border: 1px solid rgba(41,229,140,.25);
+      border-radius: 14px;
+      background: rgba(15,52,32,.92);
+      box-shadow: 0 15px 35px rgba(0,0,0,.25);
+      backdrop-filter: blur(15px);
+      animation: gpFloat 5s ease-in-out infinite;
+    }
+
+    .gp-float-card small {
+      display: block;
+      color: #a5c3af;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .gp-float-card strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--lime);
+      font-size: 12px;
+    }
+
+    .gp-float-one { top: 38px; right: -5px; }
+    .gp-float-two { bottom: 45px; left: -5px; animation-delay: 1.5s; }
+
+    @keyframes gpFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* CAPABILITY STRIP */
+
+    .gp-strip {
+      position: relative;
+      padding: 27px 0;
+      border-bottom: 1px solid #e5ece7;
+      background: #fff;
+    }
+
+    .gp-strip-label {
+      margin: 0 0 17px;
+      color: #8b998f;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .gp-strip-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 38px;
+    }
+
+    .gp-strip-list span {
+      color: #53645a;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* SERVICES */
+
+    .gp-services {
+      background:
+        radial-gradient(circle at 0% 50%,rgba(41,229,140,.055),transparent 30%),
+        #fff;
+    }
+
+    .gp-services .gp-heading,
+    .gp-process .gp-heading,
+    .gp-industries .gp-heading {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .gp-services .gp-heading p,
+    .gp-process .gp-heading p,
+    .gp-industries .gp-heading p {
+      margin: auto;
+    }
+
+    .gp-service-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 17px;
+    }
+
+    .gp-service-card {
+      position: relative;
+      min-height: 245px;
+      padding: 27px 23px;
+      overflow: hidden;
+      border: 1px solid #e4ece6;
+      border-radius: 20px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 10px 35px rgba(13,47,27,.035);
+      transition: .4s ease;
+    }
+
+    .gp-service-card::before {
+      position: absolute;
+      top: -55px;
+      right: -55px;
+      width: 140px;
+      height: 140px;
+      content: "";
+      border-radius: 50%;
+      background: rgba(41,229,140,.09);
+      transition: .5s ease;
+    }
+
+    .gp-service-card:hover {
+      border-color: #25c77c;
+      box-shadow: 0 22px 55px rgba(7,28,19,.10);
+      transform: translateY(-8px);
+    }
+
+    .gp-service-card:hover::before {
+      transform: scale(1.7);
+    }
+
+    .gp-service-icon {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 49px;
+      height: 49px;
+      margin-bottom: 22px;
+      border: 1px solid #d6f2df;
+      border-radius: 15px;
+      color: #0baf69;
+      background: linear-gradient(145deg,#edfff3,#dff8e8);
+    }
+
+    .gp-service-icon i {
+      width: 22px;
+      height: 22px;
+    }
+
+    .gp-service-card h3 {
+      position: relative;
+      margin: 0 0 10px;
+      color: #10251a;
+      font-family: "Manrope",sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .gp-service-card p {
+      position: relative;
+      margin: 0 0 18px;
+      color: #75857a;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .gp-service-card a {
+      position: relative;
+      color: #0ca966;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* CLIENTS */
+
+    .gp-clients {
+      background: #f3f8f4;
+    }
+
+    .gp-client-empty {
+      padding: 55px 25px;
+      border: 1px dashed rgba(19,150,87,.35);
+      border-radius: 25px;
+      background: rgba(255,255,255,.72);
+      text-align: center;
+    }
+
+    .gp-client-empty i {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 14px;
+      color: #16ae6c;
+    }
+
+    .gp-client-empty h3 {
+      margin: 0 0 8px;
+      color: #173021;
+      font-family: "Manrope",sans-serif;
+      font-size: 19px;
+    }
+
+    .gp-client-empty p {
+      margin: 0;
+      color: #78887d;
+      font-size: 13px;
+    }
+
+    /* PORTFOLIO */
+
+    .gp-portfolio {
+      color: #fff;
+      background: var(--dark);
+    }
+
+    .gp-portfolio .gp-heading h2 {
+      color: #fff;
+    }
+
+    .gp-portfolio .gp-heading p {
+      color: #9aafa1;
+    }
+
+    .gp-portfolio .gp-eyebrow {
+      color: var(--lime);
+    }
+
+    .gp-portfolio-group {
+      margin-top: 55px;
+    }
+
+    .gp-subheading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .gp-subheading h3 {
+      margin: 0;
+      color: #fff;
+      font-family: "Manrope",sans-serif;
+      font-size: 25px;
+    }
+
+    .gp-subheading span {
+      color: var(--lime);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .gp-project-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .gp-project-card {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px;
+      background: linear-gradient(145deg,#112a1b,#0b1c12);
+      box-shadow: 0 18px 50px rgba(0,0,0,.16);
+      transition: .4s ease;
+    }
+
+    .gp-project-card:hover {
+      border-color: rgba(41,229,140,.55);
+      transform: translateY(-8px);
+      box-shadow: 0 25px 60px rgba(0,0,0,.28);
+    }
+
+    .gp-project-preview {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      background: #10251a;
+    }
+
+    .gp-project-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+      pointer-events: none;
+    }
+
+    .gp-preview-label {
+      position: absolute;
+      left: 14px;
+      bottom: 13px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50px;
+      color: #fff;
+      background: rgba(4,17,10,.78);
+      backdrop-filter: blur(10px);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .gp-project-content {
+      padding: 23px;
+    }
+
+    .gp-project-category {
+      color: var(--lime);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .gp-project-content h4 {
+      margin: 10px 0;
+      color: #fff;
+      font-family: "Manrope",sans-serif;
+      font-size: 19px;
+    }
+
+    .gp-project-content p {
+      min-height: 65px;
+      margin: 0 0 17px;
+      color: #a5b9ab;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .gp-project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .gp-portfolio-note {
+      margin-top: 25px;
+      color: #82978a;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* SOCIAL CONTENT */
+
+    .gp-social {
+      background:
+        radial-gradient(circle at 100% 20%,rgba(41,229,140,.06),transparent 35%),
+        #f4f8f5;
+    }
+
+    .gp-social .gp-heading {
+      max-width: 760px;
+    }
+
+    .gp-social-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .gp-reel-card {
+      overflow: hidden;
+      border: 1px solid #e1ebe3;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 35px rgba(10,40,20,.05);
+      transition: .35s ease;
+    }
+
+    .gp-reel-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 45px rgba(10,40,20,.10);
+    }
+
+    .gp-reel-card iframe {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: 0;
+      background: #e9f0eb;
+    }
+
+    .gp-reel-info {
+      padding: 15px 18px;
+    }
+
+    .gp-reel-info strong {
+      color: #173021;
+      font-size: 12px;
+    }
+
+    .gp-reel-info a {
+      display: inline-block;
+      margin-top: 7px;
+      color: #0ca966;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* INFLUENCERS */
+
+    .gp-influencers {
+      background: #fff;
+    }
+
+    .gp-influencer-grid {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 16px;
+    }
+
+    .gp-influencer-card {
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 15px;
+      border: 1px solid #e2ebe4;
+      border-radius: 20px;
+      background: linear-gradient(145deg,#fff,#f2faf4);
+      text-align: center;
+      transition: .35s ease;
+    }
+
+    .gp-influencer-card:hover {
+      border-color: #28c77b;
+      box-shadow: 0 18px 40px rgba(10,50,25,.08);
+      transform: translateY(-7px);
+    }
+
+    .gp-influencer-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 57px;
+      height: 57px;
+      margin-bottom: 15px;
+      border: 1px solid #d3f2de;
+      border-radius: 50%;
+      color: #0eae69;
+      background: #e8f9ee;
+    }
+
+    .gp-influencer-icon i {
+      width: 23px;
+      height: 23px;
+    }
+
+    .gp-influencer-card h4 {
+      margin: 0 0 8px;
+      color: #173021;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .gp-influencer-card a {
+      color: #0ca966;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* ECOSYSTEM */
+
+    .gp-ecosystem {
+      background: #f2f8f3;
+    }
+
+    .gp-ecosystem-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .gp-ecosystem-copy h2 {
+      margin: 18px 0;
+      color: #10251a;
+      font-family: "Manrope",sans-serif;
+      font-size: clamp(34px,4.5vw,52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -2px;
+    }
+
+    .gp-ecosystem-copy p {
+      margin-bottom: 25px;
+      color: #75857a;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .gp-ecosystem-visual {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 13px;
+    }
+
+    .gp-eco-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 92px;
+      padding: 18px;
+      border: 1px solid #e0e9e2;
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 7px 25px rgba(0,0,0,.025);
+      transition: .3s ease;
+    }
+
+    .gp-eco-item:hover {
+      border-color: #25c77c;
+      box-shadow: 0 15px 35px rgba(0,0,0,.07);
+      transform: translateY(-5px);
+    }
+
+    .gp-eco-item i {
+      flex-shrink: 0;
+      color: #0db36b;
+    }
+
+    .gp-eco-item strong {
+      color: #173021;
+      font-size: 12px;
+    }
+
+    /* CRM */
+
+    .gp-crm {
+      color: #fff;
+      background: #08150f;
+    }
+
+    .gp-crm-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .gp-crm-copy h2 {
+      margin: 18px 0;
+      color: #fff;
+      font-family: "Manrope",sans-serif;
+      font-size: clamp(35px,4.5vw,53px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .gp-crm-copy > p {
+      color: #a6bbae;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .gp-crm-list {
+      display: grid;
+      gap: 14px;
+      margin: 26px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .gp-crm-list li {
+      color: #d6e5da;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .gp-crm-list li::before {
+      content: "✓";
+      margin-right: 11px;
+      color: var(--green);
+    }
+
+    .gp-crm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .gp-crm-screen {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 23px;
+      background: linear-gradient(145deg,#122c1d,#0c1e13);
+      box-shadow: 0 30px 90px rgba(0,0,0,.3);
+      backdrop-filter: blur(20px);
+    }
+
+    .gp-screen-top {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .gp-screen-top span {
+      color: var(--green);
+      font-size: 9px;
+    }
+
+    .gp-screen-stats {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .gp-screen-stat {
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .gp-screen-stat small {
+      display: block;
+      color: #a4b8aa;
+      font-size: 10px;
+    }
+
+    .gp-screen-stat strong {
+      display: block;
+      margin-top: 9px;
+      color: #fff;
+      font-family: "Manrope",sans-serif;
+      font-size: 25px;
+    }
+
+    .gp-screen-activity {
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .gp-screen-activity h4 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .gp-activity-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #a9bdb0;
+      font-size: 10px;
+    }
+
+    .gp-activity-row span:last-child {
+      color: var(--green);
+    }
+
+    /* PROCESS */
+
+    .gp-process {
+      background: #fff;
+    }
+
+    .gp-process-grid {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 14px;
+    }
+
+    .gp-process-card {
+      padding: 25px 19px;
+      border: 1px solid #e4ece6;
+      border-radius: 17px;
+      background: #fff;
+      transition: .3s ease;
+    }
+
+    .gp-process-card:hover {
+      border-color: #25c77c;
+      box-shadow: 0 15px 35px rgba(0,0,0,.06);
+      transform: translateY(-5px);
+    }
+
+    .gp-process-card span {
+      color: #13b773;
+      font-family: "Manrope",sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+    }
+
+    .gp-process-card h3 {
+      margin: 17px 0 9px;
+      color: #10251a;
+      font-family: "Manrope",sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .gp-process-card p {
+      margin: 0;
+      color: #7b897f;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* INDUSTRIES */
+
+    .gp-industries {
+      background: #f3f8f4;
+    }
+
+    .gp-industry-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 13px;
+    }
+
+    .gp-industry {
+      padding: 21px;
+      border: 1px solid #e1eae3;
+      border-radius: 15px;
+      color: #34493b;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      transition: .3s ease;
+    }
+
+    .gp-industry:hover {
+      border-color: #29c77b;
+      color: #0a9e5d;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.05);
+    }
+
+    /* FINAL CTA */
+
+    .gp-final {
+      position: relative;
+      padding: 115px 0;
+      overflow: hidden;
+      color: #fff;
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .gp-final h2 {
+      max-width: 830px;
+      margin: 20px auto;
+      color: #fff;
+      font-family: "Manrope",sans-serif;
+      font-size: clamp(35px,5vw,59px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .gp-final p {
+      margin: 0 auto 30px;
+      color: #a9bdb0;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .gp-final .gp-eyebrow {
+      color: var(--lime);
+    }
+
+    .gp-final-orb {
+      position: absolute;
+      top: -220px;
+      left: 50%;
+      width: 650px;
+      height: 450px;
+      border-radius: 50%;
+      background: rgba(41,229,140,.13);
+      filter: blur(100px);
+      transform: translateX(-50%);
+      animation: gpFinalGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes gpFinalGlow {
+      from { opacity: .4; transform: translateX(-50%) scale(.9); }
+      to { opacity: .9; transform: translateX(-50%) scale(1.2); }
+    }
+
+    /* SCROLL REVEAL */
+
+    .gp-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .gp-reveal.gp-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1050px) {
+      .gp-service-grid { grid-template-columns: repeat(2,1fr); }
+      .gp-influencer-grid { grid-template-columns: repeat(3,1fr); }
+      .gp-process-grid { grid-template-columns: repeat(3,1fr); }
+      .gp-hero-grid { gap: 30px; }
+      .gp-ecosystem-layout,
+      .gp-crm-layout { gap: 35px; }
+    }
+
+    @media(max-width:760px) {
+      .gp-container { width: min(100% - 34px,600px); }
+      .gp-section { padding: 75px 0; }
+
+      .gp-hero {
+        min-height: auto;
+        padding: 125px 0 65px;
+      }
+
+      .gp-hero-grid,
+      .gp-ecosystem-layout,
+      .gp-crm-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .gp-hero-copy h1 {
+        font-size: clamp(43px,11vw,62px);
+        letter-spacing: -2.5px;
+      }
+
+      .gp-hero-copy > p { font-size: 14px; }
+
+      .gp-visual {
+        min-height: 390px;
+        margin-top: 15px;
+      }
+
+      .gp-orbit {
+        width: 340px;
+        height: 340px;
+      }
+
+      .gp-control-panel { max-width: 390px; }
+      .gp-float-one { right: 0; }
+      .gp-float-two { left: 0; }
+
+      .gp-project-grid,
+      .gp-social-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .gp-reel-card iframe { height: 360px; }
+
+      .gp-ecosystem-layout { gap: 30px; }
+      .gp-crm-layout { gap: 35px; }
+
+      .gp-process-grid { grid-template-columns: repeat(2,1fr); }
+      .gp-industry-grid { grid-template-columns: repeat(2,1fr); }
+      .gp-influencer-grid { grid-template-columns: repeat(2,1fr); }
+
+      .gp-heading { margin-bottom: 35px; }
+    }
+
+    @media(max-width:480px) {
+      .gp-hero-actions,
+      .gp-crm-actions {
+        flex-direction: column;
+      }
+
+      .gp-btn { width: 100%; }
+
+      .gp-hero-note { gap: 12px; }
+
+      .gp-visual { min-height: 350px; }
+      .gp-orbit { width: 300px; height: 300px; }
+
+      .gp-control-panel { padding: 17px; }
+      .gp-panel-metric { padding: 12px; }
+      .gp-panel-metric strong { font-size: 21px; }
+
+      .gp-service-grid { gap: 10px; }
+
+      .gp-service-card {
+        min-height: 255px;
+        padding: 19px 14px;
+        border-radius: 15px;
+      }
+
+      .gp-service-card h3 { font-size: 13px; }
+      .gp-service-card p { font-size: 11px; }
+
+      .gp-project-grid,
+      .gp-social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gp-project-preview { height: 220px; }
+      .gp-reel-card iframe { height: 440px; }
+
+      .gp-influencer-grid { gap: 10px; }
+      .gp-influencer-card { min-height: 165px; padding: 15px 9px; }
+
+      .gp-process-grid { grid-template-columns: 1fr; }
+      .gp-industry-grid { gap: 9px; }
+      .gp-industry { padding: 15px 9px; font-size: 11px; }
+
+      .gp-ecosystem-visual { gap: 8px; }
+      .gp-eco-item { min-height: 78px; padding: 12px; gap: 9px; }
+      .gp-eco-item strong { font-size: 10px; }
+
+      .gp-subheading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .gp-subheading h3 { font-size: 21px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .gp-home *,
+      .gp-home *::before,
+      .gp-home *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .gp-reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
-<body>
+
+<body class="page-home">
 
   <%- include('partials/header') %>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <p class="eyebrow reveal">IDEAS &times; STRATEGY &times; TECHNOLOGY &times; GROWTH</p>
-        <h1 class="hero-heading reveal">
-          Let's Turn Your Ideas Into<br />
-          <span class="text-green">Real Growth.</span>
-        </h1>
-        <p class="hero-sub reveal">
-          We help businesses build their brand, attract the right audience,
-          generate leads and grow with smart digital solutions.
+  <main class="gp-home">
+
+    <!-- HERO -->
+    <section class="gp-hero" id="home">
+      <div class="gp-bg-effects">
+        <div class="gp-glow gp-glow-one"></div>
+        <div class="gp-glow gp-glow-two"></div>
+        <div class="gp-grid-bg"></div>
+        <span class="gp-particle"></span>
+        <span class="gp-particle"></span>
+        <span class="gp-particle"></span>
+        <span class="gp-particle"></span>
+      </div>
+
+      <div class="gp-container gp-hero-grid">
+        <div class="gp-hero-copy">
+          <span class="gp-eyebrow gp-reveal">Technology. Creativity. Growth.</span>
+
+          <h1 class="gp-reveal">
+            We Engineer
+            <span>Business Growth.</span>
+          </h1>
+
+          <p class="gp-reveal">
+            We bring strategy, creative thinking and technology together
+            to build powerful digital experiences, attract customers and
+            create smarter business systems.
+          </p>
+
+          <div class="gp-hero-actions gp-reveal">
+            <a href="/contact" class="gp-btn gp-btn-primary">
+              Start Your Project ↗
+            </a>
+            <a href="#services" class="gp-btn gp-btn-outline">
+              Explore Solutions ↓
+            </a>
+          </div>
+
+          <div class="gp-hero-note gp-reveal">
+            <span>Web & Technology</span>
+            <span>Digital Marketing</span>
+            <span>Business Automation</span>
+          </div>
+        </div>
+
+        <div class="gp-visual">
+          <div class="gp-orbit"></div>
+
+          <div class="gp-control-panel">
+            <div class="gp-panel-top">
+              <strong>Digital Growth System</strong>
+              <span class="gp-live">● SYSTEM OVERVIEW</span>
+            </div>
+
+            <div class="gp-panel-metrics">
+              <div class="gp-panel-metric">
+                <small>Digital Presence</small>
+                <strong>01</strong>
+                <em>Website & Branding</em>
+              </div>
+              <div class="gp-panel-metric">
+                <small>Customer Acquisition</small>
+                <strong>02</strong>
+                <em>Marketing & Ads</em>
+              </div>
+              <div class="gp-panel-metric">
+                <small>Lead Management</small>
+                <strong>03</strong>
+                <em>CRM & Automation</em>
+              </div>
+              <div class="gp-panel-metric">
+                <small>Business Growth</small>
+                <strong>04</strong>
+                <em>Strategy & Analytics</em>
+              </div>
+            </div>
+
+            <div class="gp-panel-bottom">
+              <small>One connected digital ecosystem</small>
+              <div class="gp-progress"><span></span></div>
+            </div>
+          </div>
+
+          <div class="gp-float-card gp-float-one">
+            <small>YOUR DIGITAL PRESENCE</small>
+            <strong>Built to Perform ↗</strong>
+          </div>
+
+          <div class="gp-float-card gp-float-two">
+            <small>YOUR CUSTOMER JOURNEY</small>
+            <strong>Connected by CRM</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="gp-strip">
+      <div class="gp-container">
+        <p class="gp-strip-label">ONE PARTNER. MULTIPLE DIGITAL CAPABILITIES.</p>
+        <div class="gp-strip-list">
+          <span>WEBSITE DEVELOPMENT</span>
+          <span>BRANDING</span>
+          <span>DIGITAL MARKETING</span>
+          <span>CRM</span>
+          <span>AUTOMATION</span>
+          <span>CREATIVE CONTENT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="gp-section gp-services" id="services">
+      <div class="gp-bg-effects">
+        <div class="gp-glow gp-glow-one"></div>
+      </div>
+
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Our Expertise</span>
+          <h2 class="gp-reveal">
+            The Technology and Creativity
+            <span class="gp-green">Behind Your Next Move.</span>
+          </h2>
+          <p class="gp-reveal">
+            From building your online presence to managing customer
+            relationships, we create connected solutions for modern businesses.
+          </p>
+        </div>
+
+     
+<div class="gp-service-grid">
+
+  <% const services = [
+    { slug: "website-development", title: "Website Development", desc: "High-performance websites, business websites, landing pages and ecommerce experiences.", icon: "monitor" },
+    { slug: "ecommerce-development", title: "Ecommerce Development", desc: "Online stores with product management, shopping carts and streamlined order experiences.", icon: "shopping-bag" },
+    { slug: "branding", title: "Branding & Identity", desc: "Brand strategy, visual identity, creative direction and consistent brand experiences.", icon: "palette" },
+    { slug: "social-media-management", title: "Social Media Management", desc: "Content planning, creative production, publishing and audience engagement.", icon: "share-2" },
+    { slug: "meta-advertising", title: "Meta Advertising", desc: "Facebook and Instagram campaigns designed around your audience and business goals.", icon: "target" },
+    { slug: "google-advertising", title: "Google Advertising", desc: "Search and display campaigns that connect your business with potential customers.", icon: "search" },
+    { slug: "video-content-creation", title: "Video & Content Creation", desc: "Brand videos, promotional content, reels and creative campaign production.", icon: "video" },
+    { slug: "influencer-marketing", title: "Influencer Marketing", desc: "Creator collaborations and influencer campaigns for relevant audiences.", icon: "users" },
+    { slug: "crm-automation", title: "CRM & Automation", desc: "Lead capture, sales pipelines, customer management and automated follow-ups.", icon: "workflow" },
+    { slug: "customer-support", title: "Customer Support", desc: "Dedicated customer assistance, query handling and ongoing communication to improve customer experience.", icon: "headset" },
+    { slug: "telecalling-team", title: "Telecalling Team", desc: "Dedicated telecalling support for lead follow-ups, appointment scheduling, customer outreach and sales coordination.", icon: "phone-call" }
+  ]; %>
+
+  <% services.forEach(function(s) { %>
+
+    <a
+      href="/services/<%= s.slug %>"
+      class="gp-service-card gp-reveal"
+      style="display:block; color:inherit; text-decoration:none;"
+      aria-label="Explore <%= s.title %>"
+    >
+      <div class="gp-service-icon">
+        <i data-lucide="<%= s.icon %>"></i>
+      </div>
+
+      <h3><%= s.title %></h3>
+
+      <p><%= s.desc %></p>
+
+      <span style="display:inline-block; margin-top:20px; color:#35a85a; font-weight:700;">
+        Explore Service →
+      </span>
+    </a>
+
+  <% }); %>
+
+</div>
+
+    <!-- CLIENTS -->
+    <section class="gp-section gp-clients" id="clients">
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Our Clients</span>
+          <h2 class="gp-reveal">
+            Businesses That
+            <span class="gp-green">Grow With Us.</span>
+          </h2>
+          <p class="gp-reveal">
+            We work with businesses across different industries to create
+            meaningful digital experiences and growth systems.
+          </p>
+        </div>
+
+        <div class="gp-client-empty gp-reveal">
+          <i data-lucide="building-2"></i>
+          <h3>Our Client Showcase Is Growing</h3>
+          <p>Client logos and individual client profiles will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE WEBSITE PORTFOLIO -->
+    <section class="gp-section gp-portfolio" id="case-studies">
+      <div class="gp-bg-effects">
+        <div class="gp-glow gp-glow-one"></div>
+        <div class="gp-glow gp-glow-two"></div>
+        <div class="gp-grid-bg"></div>
+      </div>
+
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Our Portfolio</span>
+          <h2 class="gp-reveal">
+            Real Websites.
+            <span class="gp-dark-green">Real Digital Experiences.</span>
+          </h2>
+          <p class="gp-reveal">
+            Explore websites and ecommerce platforms created to help
+            businesses establish their digital presence and serve customers.
+          </p>
+        </div>
+
+        <!-- SERVICE WEBSITES -->
+        <div class="gp-portfolio-group">
+          <div class="gp-subheading gp-reveal">
+            <h3>Business & Service Websites</h3>
+            <span>01 / WEBSITE DEVELOPMENT</span>
+          </div>
+
+          <div class="gp-project-grid">
+
+            <article class="gp-project-card gp-reveal">
+              <div class="gp-project-preview">
+                <iframe src="https://www.nestbuild.co.nz/" title="Nest Build website preview" loading="lazy" tabindex="-1"></iframe>
+                <span class="gp-preview-label">SERVICE WEBSITE</span>
+              </div>
+              <div class="gp-project-content">
+                <span class="gp-project-category">Construction / Container Homes</span>
+                <h4>Nest Build</h4>
+                <p>A business website showcasing container homes, building solutions and customer enquiries.</p>
+                <a class="gp-project-link" href="https://www.nestbuild.co.nz/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+              </div>
+            </article>
+
+            <article class="gp-project-card gp-reveal">
+              <div class="gp-project-preview">
+                <iframe src="https://www.manchestersuites.in/" title="Manchester Suites website preview" loading="lazy" tabindex="-1"></iframe>
+                <span class="gp-preview-label">SERVICE WEBSITE</span>
+              </div>
+              <div class="gp-project-content">
+                <span class="gp-project-category">Hospitality</span>
+                <h4>Manchester Suites</h4>
+                <p>A hospitality website designed to present accommodation and make it easier for customers to explore the property.</p>
+                <a class="gp-project-link" href="https://www.manchestersuites.in/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+              </div>
+            </article>
+
+            <article class="gp-project-card gp-reveal">
+              <div class="gp-project-preview">
+                <iframe src="https://www.amoragraphix.com/" title="Amora Graphix website preview" loading="lazy" tabindex="-1"></iframe>
+                <span class="gp-preview-label">SERVICE WEBSITE</span>
+              </div>
+              <div class="gp-project-content">
+                <span class="gp-project-category">Creative / Design</span>
+                <h4>Amora Graphix</h4>
+                <p>A creative business website presenting design services and helping potential customers discover the brand.</p>
+                <a class="gp-project-link" href="https://www.amoragraphix.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- ECOMMERCE WEBSITES -->
+        <div class="gp-portfolio-group">
+          <div class="gp-subheading gp-reveal">
+            <h3>Ecommerce Websites</h3>
+            <span>02 / ONLINE STORES</span>
+          </div>
+
+          <div class="gp-project-grid">
+
+            <article class="gp-project-card gp-reveal">
+              <div class="gp-project-preview">
+                <iframe src="https://sockmakers.com/" title="Sockmakers ecommerce website preview" loading="lazy" tabindex="-1"></iframe>
+                <span class="gp-preview-label">ECOMMERCE</span>
+              </div>
+              <div class="gp-project-content">
+                <span class="gp-project-category">Fashion / Ecommerce</span>
+                <h4>Sockmakers</h4>
+                <p>An online shopping experience with product management that makes adding and updating products easier through the backend.</p>
+                <a class="gp-project-link" href="https://sockmakers.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+              </div>
+            </article>
+
+            <article class="gp-project-card gp-reveal">
+              <div class="gp-project-preview">
+                <iframe src="https://dreampro.in/" title="DreamPro ecommerce website preview" loading="lazy" tabindex="-1"></iframe>
+                <span class="gp-preview-label">ECOMMERCE</span>
+              </div>
+              <div class="gp-project-content">
+                <span class="gp-project-category">Online Store</span>
+                <h4>DreamPro</h4>
+                <p>An ecommerce website designed to showcase products and provide customers with an online shopping experience.</p>
+                <a class="gp-project-link" href="https://dreampro.in/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+              </div>
+            </article>
+
+            <article class="gp-project-card gp-reveal">
+              <div class="gp-project-preview">
+                <iframe src="https://posterculture.in/" title="Poster Culture ecommerce website preview" loading="lazy" tabindex="-1"></iframe>
+                <span class="gp-preview-label">ECOMMERCE</span>
+              </div>
+              <div class="gp-project-content">
+                <span class="gp-project-category">Posters / Ecommerce</span>
+                <h4>Poster Culture</h4>
+                <p>An ecommerce experience for showcasing poster products and allowing customers to browse and shop online.</p>
+                <a class="gp-project-link" href="https://posterculture.in/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <p class="gp-portfolio-note">
+          Website previews depend on the external websites allowing iframe embedding.
+          Use the Visit Website links if a preview is unavailable.
         </p>
-        <div class="hero-buttons reveal">
-          <a href="/contact" class="btn btn-primary">Get Free Consultation &rarr;</a>
-          <a href="#services" class="btn btn-outline">View Our Services</a>
+      </div>
+    </section>
+
+    <!-- AD CONTENT -->
+    <section class="gp-section gp-social" id="ad-content">
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Creative Advertising</span>
+          <h2 class="gp-reveal">
+            Content That
+            <span class="gp-green">Gets Attention.</span>
+          </h2>
+          <p class="gp-reveal">
+            Promotional videos and creative social media content produced
+            to communicate brand messages and support marketing campaigns.
+          </p>
         </div>
-        <ul class="hero-benefits reveal">
-          <li>&#10003; More Leads</li>
-          <li>&#10003; Stronger Brand</li>
-          <li>&#10003; Better Sales</li>
-          <li>&#10003; Long-Term Growth</li>
-        </ul>
+
+        <div class="gp-social-grid">
+
+          <% const adReels = [
+            "https://www.instagram.com/reel/DVu6rErAd09/",
+            "https://www.instagram.com/reel/DI_d9GSyuGh/",
+            "https://www.instagram.com/reel/C_iNVxHPVd4/",
+            "https://www.instagram.com/reel/DIxkbtxRaE_/",
+            "https://www.instagram.com/reel/DfL0xobDfzr/",
+            "https://www.instagram.com/reel/DeMvU37jzjf/"
+          ]; %>
+
+          <% adReels.forEach(function(url, index) { %>
+            <article class="gp-reel-card gp-reveal">
+              <iframe
+                src="<%= url %>embed/"
+                title="Green Parrot advertising reel <%= index + 1 %>"
+                loading="lazy"
+                allowfullscreen>
+              </iframe>
+              <div class="gp-reel-info">
+                <strong>Advertising Creative <%= String(index + 1).padStart(2, "0") %></strong>
+                <br>
+                <a href="<%= url %>" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+              </div>
+            </article>
+          <% }); %>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MICRO INFLUENCER CONTENT -->
+    <section class="gp-section gp-portfolio" id="influencer-content">
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Creator Collaborations</span>
+          <h2 class="gp-reveal">
+            Micro-Influencer
+            <span class="gp-dark-green">Campaign Content.</span>
+          </h2>
+          <p class="gp-reveal">
+            Creator-led content and collaborations that help brands
+            connect with audiences through relatable social media experiences.
+          </p>
+        </div>
+
+        <div class="gp-social-grid">
+
+          <% const influencerReels = [
+            "https://www.instagram.com/reel/DdeFEfnTYIe/",
+            "https://www.instagram.com/reel/Dcle9WhJpPj/",
+            "https://www.instagram.com/reel/DcTlxSGTLDl/",
+            "https://www.instagram.com/reel/Dd3KmLAhpud/"
+          ]; %>
+
+          <% influencerReels.forEach(function(url, index) { %>
+            <article class="gp-reel-card gp-reveal">
+              <iframe
+                src="<%= url %>embed/"
+                title="Micro influencer campaign <%= index + 1 %>"
+                loading="lazy"
+                allowfullscreen>
+              </iframe>
+              <div class="gp-reel-info">
+                <strong>Creator Campaign <%= String(index + 1).padStart(2, "0") %></strong>
+                <br>
+                <a href="<%= url %>" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+              </div>
+            </article>
+          <% }); %>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INFLUENCERS -->
+    <section class="gp-section gp-influencers" id="influencers">
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Our Creator Network</span>
+          <h2 class="gp-reveal">
+            Influencers We've
+            <span class="gp-green">Worked With.</span>
+          </h2>
+          <p class="gp-reveal">
+            Collaborations with creators to help brands reach relevant
+            audiences through authentic content and social media campaigns.
+          </p>
+        </div>
+
+        <div class="gp-influencer-grid">
+
+          <% const influencers = [
+            { name: "Sathish Kumar", url: "https://www.instagram.com/sathishkumardsatz/" },
+            { name: "Velu Jazz", url: "https://www.instagram.com/velujazz/" },
+            { name: "Pami", url: "https://www.instagram.com/iam_pami/" },
+            { name: "Naga Raj", url: "https://www.instagram.com/itznaga_raj/" },
+            { name: "Logi The Queen", url: "https://www.instagram.com/logi_the_queen/" }
+          ]; %>
+
+          <% influencers.forEach(function(person) { %>
+            <article class="gp-influencer-card gp-reveal">
+              <div class="gp-influencer-icon">
+                <i data-lucide="instagram"></i>
+              </div>
+              <h4><%= person.name %></h4>
+              <a href="<%= person.url %>" target="_blank" rel="noopener noreferrer">View Instagram ↗</a>
+            </article>
+          <% }); %>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section class="gp-section gp-ecosystem">
+      <div class="gp-container gp-ecosystem-layout">
+        <div class="gp-ecosystem-copy">
+          <span class="gp-eyebrow gp-reveal">The Connected Ecosystem</span>
+          <h2 class="gp-reveal">
+            Your Business.
+            <span class="gp-green">One Digital Ecosystem.</span>
+          </h2>
+          <p class="gp-reveal">
+            A website should work with your marketing.
+            Your marketing should generate enquiries.
+            Your CRM should organise those enquiries.
+            Every part should work together.
+          </p>
+          <a href="/contact" class="gp-btn gp-btn-primary gp-reveal">
+            Build Your Ecosystem ↗
+          </a>
+        </div>
+
+        <div class="gp-ecosystem-visual">
+          <div class="gp-eco-item gp-reveal"><i data-lucide="fingerprint"></i><strong>Brand Identity</strong></div>
+          <div class="gp-eco-item gp-reveal"><i data-lucide="monitor"></i><strong>Website</strong></div>
+          <div class="gp-eco-item gp-reveal"><i data-lucide="video"></i><strong>Creative Content</strong></div>
+          <div class="gp-eco-item gp-reveal"><i data-lucide="megaphone"></i><strong>Advertising</strong></div>
+          <div class="gp-eco-item gp-reveal"><i data-lucide="users"></i><strong>Lead Generation</strong></div>
+          <div class="gp-eco-item gp-reveal"><i data-lucide="database"></i><strong>CRM Platform</strong></div>
+          <div class="gp-eco-item gp-reveal"><i data-lucide="workflow"></i><strong>Automation</strong></div>
+          <div class="gp-eco-item gp-reveal"><i data-lucide="chart-no-axes-combined"></i><strong>Analytics</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRM -->
+    <section class="gp-section gp-crm" id="crm">
+      <div class="gp-bg-effects">
+        <div class="gp-glow gp-glow-two"></div>
+        <div class="gp-grid-bg"></div>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-mockup">
-          <div class="mockup-bar">
-            <span></span><span></span><span></span>
+      <div class="gp-container gp-crm-layout">
+        <div class="gp-crm-copy">
+          <span class="gp-eyebrow gp-reveal">Our CRM Platform</span>
+          <h2 class="gp-reveal">
+            Turn Every Enquiry
+            <span class="gp-dark-green">Into an Opportunity.</span>
+          </h2>
+
+          <p class="gp-reveal">
+            Stop managing customer enquiries across disconnected platforms.
+            Bring your leads, sales pipeline, customer conversations and
+            follow-ups together with our CRM platform.
+          </p>
+
+          <ul class="gp-crm-list gp-reveal">
+            <li>Centralised lead management</li>
+            <li>Sales pipeline and follow-up tracking</li>
+            <li>Website lead capture</li>
+            <li>WhatsApp communication workflows</li>
+            <li>Team and customer management</li>
+            <li>Business automation</li>
+          </ul>
+
+          <div class="gp-crm-actions gp-reveal">
+            <a href="https://crm.greenparrotsolutions.com" target="_blank" rel="noopener noreferrer" class="gp-btn gp-btn-primary">
+              Explore Our CRM ↗
+            </a>
+            <a href="/contact" class="gp-btn gp-btn-outline">
+              Request a Demo
+            </a>
           </div>
-          <div class="mockup-body">
-            <div class="mockup-chart">
-              <div class="bar" style="height:35%"></div>
-              <div class="bar" style="height:55%"></div>
-              <div class="bar" style="height:40%"></div>
-              <div class="bar" style="height:70%"></div>
-              <div class="bar" style="height:90%"></div>
-            </div>
+        </div>
+
+        <div class="gp-crm-screen gp-reveal">
+          <div class="gp-screen-top">
+            <strong>CRM Overview</strong>
+            <span>● PLATFORM PREVIEW</span>
+          </div>
+
+          <div class="gp-screen-stats">
+            <div class="gp-screen-stat"><small>Lead Management</small><strong>01</strong></div>
+            <div class="gp-screen-stat"><small>Sales Pipeline</small><strong>02</strong></div>
+            <div class="gp-screen-stat"><small>Customer Follow-up</small><strong>03</strong></div>
+            <div class="gp-screen-stat"><small>Automation</small><strong>04</strong></div>
+          </div>
+
+          <div class="gp-screen-activity">
+            <h4>Connected Workflows</h4>
+            <div class="gp-activity-row"><span>Website enquiry capture</span><span>CONNECTED</span></div>
+            <div class="gp-activity-row"><span>Lead assignment</span><span>WORKFLOW</span></div>
+            <div class="gp-activity-row"><span>Customer follow-up</span><span>TRACKING</span></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="floating-card card-1" data-float>
-          <span class="fc-label">META ADS</span>
-          <span class="fc-value">+125 New Leads</span>
-        </div>
-        <div class="floating-card card-2" data-float>
-          <span class="fc-label">GOOGLE ADS</span>
-          <span class="fc-value">+40% Conversions</span>
-        </div>
-        <div class="floating-card card-3" data-float>
-          <span class="fc-label">SOCIAL MEDIA</span>
-          <span class="fc-value">+210% Reach</span>
-        </div>
-        <div class="floating-card card-4" data-float>
-          <span class="fc-label">WHATSAPP</span>
-          <span class="fc-value">New Enquiry</span>
-        </div>
-        <div class="floating-card card-5" data-float>
-          <span class="fc-label">SALES</span>
-          <span class="fc-value">+32% Growth</span>
+    <!-- PROCESS -->
+    <section class="gp-section gp-process">
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Our Approach</span>
+          <h2 class="gp-reveal">
+            From First Conversation
+            <span class="gp-green">To Long-Term Growth.</span>
+          </h2>
+          <p class="gp-reveal">
+            A clear, collaborative process built around your business goals.
+          </p>
         </div>
 
-        <div class="hand-note">
-          <span>Your Growth Partner</span>
+        <div class="gp-process-grid">
+          <% const steps = [
+            { n: "01", title: "Discover", desc: "Understand your business, challenges and objectives." },
+            { n: "02", title: "Strategise", desc: "Develop a practical plan for the right solutions." },
+            { n: "03", title: "Create", desc: "Design and develop your digital experience." },
+            { n: "04", title: "Launch", desc: "Implement your website, campaigns and systems." },
+            { n: "05", title: "Improve", desc: "Monitor performance and identify opportunities." }
+          ]; %>
+
+          <% steps.forEach(function(step) { %>
+            <article class="gp-process-card gp-reveal">
+              <span><%= step.n %></span>
+              <h3><%= step.title %></h3>
+              <p><%= step.desc %></p>
+            </article>
+          <% }); %>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ TRUSTED INDUSTRIES ============ -->
-  <section class="trusted-strip">
-    <div class="container">
-      <p class="strip-title">TRUSTED BY BUSINESSES ACROSS INDUSTRIES</p>
-      <div class="industries">
-        <span>Retail</span>
-        <span>Real Estate</span>
-        <span>Education</span>
-        <span>Healthcare</span>
-        <span>Fitness</span>
-        <span>E-commerce</span>
-        <span>Hospitality</span>
-        <span>Local Business</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="reveal">Complete Digital Solutions<br />Under One Roof</h2>
-        <p class="reveal">From strategy to execution, we provide end-to-end digital solutions tailored to your business goals.</p>
-      </div>
-
-      <div class="services-grid">
-        <% const services = [
-          { title: "Website Development", desc: "Modern, fast and conversion-focused websites.", icon: "monitor" },
-          { title: "Branding & Identity", desc: "Build a brand that people remember.", icon: "palette" },
-          { title: "Social Media Management", desc: "Content, strategy and community growth.", icon: "share-2" },
-          { title: "Meta Ads", desc: "Targeted campaigns designed to bring real results.", icon: "target" },
-          { title: "Google Ads", desc: "Reach high-intent customers with smart ad strategies.", icon: "search" },
-          { title: "Video Editing & Content Creation", desc: "High-quality videos for ads, reels and brand content.", icon: "video" },
-          { title: "Influencer Marketing", desc: "Collaborate with the right influencers to reach more people.", icon: "users" },
-          { title: "CRM Solutions", desc: "Automate, manage and close more leads.", icon: "layout-dashboard" }
-        ]; %>
-        <% services.forEach(function(s) { %>
-        <div class="service-card reveal">
-          <div class="service-icon"><i data-lucide="<%= s.icon %>"></i></div>
-          <h3><%= s.title %></h3>
-          <p><%= s.desc %></p>
-          <a href="#" class="learn-more">Learn More <span>&rarr;</span></a>
-        </div>
-        <% }); %>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW WE WORK ============ -->
-  <section class="process">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="reveal">A Simple Process.<br />Powerful Results.</h2>
-        <p class="reveal">We keep things simple, transparent and result-driven — so you can focus on what you do best.</p>
-      </div>
-
-      <div class="timeline" id="timeline">
-        <div class="timeline-line" id="timelineLine"></div>
-        <% const steps = [
-          { n: "01", title: "Discover", desc: "We understand your goals." },
-          { n: "02", title: "Plan", desc: "We create a customized strategy." },
-          { n: "03", title: "Execute", desc: "Our team brings the strategy to life." },
-          { n: "04", title: "Track", desc: "We monitor and optimize performance." },
-          { n: "05", title: "Grow", desc: "More leads, more sales and long-term success." }
-        ]; %>
-        <% steps.forEach(function(step) { %>
-        <div class="timeline-step reveal">
-          <div class="step-circle"><%= step.n %></div>
-          <h3><%= step.title %></h3>
-          <p><%= step.desc %></p>
-        </div>
-        <% }); %>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ECOSYSTEM ============ -->
-  <section class="ecosystem">
-    <div class="container">
-      <div class="section-head light">
-        <h2 class="reveal">Everything Works Better<br />When It Works Together.</h2>
-      </div>
-
-      <div class="ecosystem-wheel">
-        <div class="ecosystem-center">GROWTH</div>
-        <div class="eco-node node-1">BRAND</div>
-        <div class="eco-node node-2">WEBSITE</div>
-        <div class="eco-node node-3">CONTENT</div>
-        <div class="eco-node node-4">ADS</div>
-        <div class="eco-node node-5">SOCIAL</div>
-        <div class="eco-node node-6">CRM</div>
-        <div class="eco-node node-7">SALES</div>
-        <svg class="eco-lines" viewBox="0 0 400 400" fill="none">
-          <circle cx="200" cy="200" r="150" stroke="#22C55E" stroke-opacity="0.25" stroke-width="1.5" />
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CRM SECTION ============ -->
-  <section class="crm-section" id="crm">
-    <div class="container crm-grid">
-      <div class="crm-content">
-        <p class="eyebrow reveal">OUR CRM</p>
-        <h2 class="reveal">Turn Enquiries Into<br />Customers Automatically.</h2>
-        <p class="reveal">Capture leads from Meta Ads, your website and WhatsApp, qualify them, assign them to your team and track follow-ups — all in one system.</p>
-        <div class="hero-buttons reveal">
-          <a href="https://crm.greenparrotsolutions.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Our CRM &rarr;</a>
-          <a href="/contact" class="btn btn-outline">See How It Works</a>
-        </div>
-      </div>
-
-      <div class="crm-visual">
-        <div class="hero-mockup crm-mockup">
-          <div class="mockup-bar"><span></span><span></span><span></span></div>
-          <div class="mockup-body crm-body">
-            <div class="crm-metrics">
-              <div class="crm-metric"><span class="cm-label">New Leads</span><span class="cm-value" data-counter="124">0</span></div>
-              <div class="crm-metric"><span class="cm-label">In Progress</span><span class="cm-value" data-counter="86">0</span></div>
-              <div class="crm-metric"><span class="cm-label">Converted</span><span class="cm-value" data-counter="32">0</span></div>
-              <div class="crm-metric"><span class="cm-label">Revenue</span><span class="cm-value">&#8377;4,52,000</span></div>
-            </div>
-          </div>
+    <!-- INDUSTRIES -->
+    <section class="gp-section gp-industries">
+      <div class="gp-container">
+        <div class="gp-heading">
+          <span class="gp-eyebrow gp-reveal">Who We Work With</span>
+          <h2 class="gp-reveal">
+            Digital Solutions Across
+            <span class="gp-green">Different Industries.</span>
+          </h2>
+          <p class="gp-reveal">
+            We adapt our strategy and technology to the needs of different businesses.
+          </p>
         </div>
 
-        <div class="floating-card card-crm-1" data-float>
-          <span class="fc-label">NEW LEAD</span>
-        </div>
-        <div class="floating-card card-crm-2" data-float>
-          <span class="fc-label">FOLLOW-UP TODAY</span>
-        </div>
-        <div class="floating-card card-crm-3" data-float>
-          <span class="fc-label">DEAL WON</span>
+        <div class="gp-industry-grid">
+          <div class="gp-industry gp-reveal">Retail & Ecommerce</div>
+          <div class="gp-industry gp-reveal">Real Estate</div>
+          <div class="gp-industry gp-reveal">Healthcare</div>
+          <div class="gp-industry gp-reveal">Education</div>
+          <div class="gp-industry gp-reveal">Hospitality</div>
+          <div class="gp-industry gp-reveal">Professional Services</div>
+          <div class="gp-industry gp-reveal">Fitness & Wellness</div>
+          <div class="gp-industry gp-reveal">Local Businesses</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ WHY GREEN PARROT ============ -->
-  <section class="why-us">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="reveal">Why Businesses Choose<br />Green Parrot Solutions</h2>
+    <!-- FINAL CTA -->
+    <section class="gp-final">
+      <div class="gp-final-orb"></div>
+      <div class="gp-bg-effects">
+        <div class="gp-grid-bg"></div>
+        <span class="gp-particle"></span>
+        <span class="gp-particle"></span>
+        <span class="gp-particle"></span>
       </div>
-      <div class="why-grid">
-        <% const why = [
-          { n: "01", title: "One Growth Partner", desc: "Marketing, technology and creative solutions under one roof." },
-          { n: "02", title: "Strategy First", desc: "We build solutions around your actual business goals." },
-          { n: "03", title: "Creative + Technology", desc: "Creative ideas powered by modern technology." },
-          { n: "04", title: "Results Focused", desc: "We focus on measurable business growth." }
-        ]; %>
-        <% why.forEach(function(w) { %>
-        <div class="why-card reveal">
-          <span class="why-num"><%= w.n %></span>
-          <h3><%= w.title %></h3>
-          <p><%= w.desc %></p>
-        </div>
-        <% }); %>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="final-cta">
-    <div class="container">
-      <h2 class="reveal">Ready to Grow Your Business?</h2>
-      <p class="reveal">Let's turn your ideas into a digital growth system.</p>
-      <a href="/contact" class="btn btn-primary reveal">Start Your Journey &rarr;</a>
-    </div>
-  </section>
+      <div class="gp-container">
+        <span class="gp-eyebrow gp-reveal">Let's Build Something Meaningful</span>
+
+        <h2 class="gp-reveal">
+          Your Next Big Idea Deserves
+          <span class="gp-dark-green">The Right Technology.</span>
+        </h2>
+
+        <p class="gp-reveal">
+          Tell us about your business. Let's create a plan to move it forward.
+        </p>
+
+        <a href="/contact" class="gp-btn gp-btn-primary gp-reveal">
+          Start a Conversation ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
 
   <%- include('partials/footer') %>
   <%- include('partials/floatingButtons') %>
   <%- include('partials/serviceModal') %>
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/animations.js"></script>
   <script src="/js/modal.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      const revealElements = document.querySelectorAll(".gp-home .gp-reveal");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("gp-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.10,
+          rootMargin: "0px 0px -35px 0px"
+        });
+
+        revealElements.forEach(function (element) {
+          observer.observe(element);
+        });
+      } else {
+        revealElements.forEach(function (element) {
+          element.classList.add("gp-visible");
+        });
+      }
+    });
+  </script>
+
 </body>
 </html>
