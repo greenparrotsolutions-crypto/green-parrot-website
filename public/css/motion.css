@@ -1,0 +1,38 @@
+/* public/css/motion.css — extra motion layer for the homepage */
+
+/* 1. Headline: each word rises out of a mask on page load */
+.mw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.mw > b { display: inline-block; font: inherit; transform: translateY(112%);
+  animation: mwRise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.15s + var(--i) * .09s); }
+@keyframes mwRise { to { transform: translateY(0); } }
+
+/* 2. "Business Growth." gets a slow light sweep */
+.gp-hero-copy h1 span .mw > b {
+  background: linear-gradient(100deg, #29e58c 30%, #d8ffa8 50%, #29e58c 70%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; text-shadow: none;
+  animation: mwRise .9s cubic-bezier(.2,.8,.2,1) forwards, mwSweep 5s ease-in-out 1.6s infinite;
+  animation-delay: calc(.15s + var(--i) * .09s), 1.6s;
+}
+@keyframes mwSweep { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+/* 3. Cursor spotlight inside service cards */
+.gp-service-card { --mx: 50%; --my: 50%; }
+.gp-service-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(41,229,140,.16), transparent 65%); }
+.gp-service-card:hover::after { opacity: 1; }
+
+/* 4. Scroll progress line */
+.gp-progress-line { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 10000;
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+  background: linear-gradient(90deg, #b9ff72, #29e58c); }
+
+/* 5. Magnetic buttons move via CSS variables set from JS */
+.gp-btn-primary { translate: var(--tx, 0) var(--ty, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mw > b { transform: none; animation: none; }
+  .gp-hero-copy h1 span .mw > b { animation: none; -webkit-text-fill-color: #29e58c; background: none; }
+  .gp-progress-line { display: none; }
+}

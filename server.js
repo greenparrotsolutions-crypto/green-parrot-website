@@ -19,8 +19,14 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // ---- Admin backend ----
-const adminRoutes = require("./admin");
-app.use("/admin", adminRoutes);
+// If Supabase is misconfigured, only /admin is affected; the public site stays online.
+try {
+  const adminRoutes = require("./admin");
+  app.use("/admin", adminRoutes);
+} catch (err) {
+  console.error("Admin routes disabled:", err.message);
+  app.use("/admin", (req, res) => res.status(503).sendFile(path.join(__dirname, "public", "backup.html")));
+}
 
 // ---- Lead storage (JSON file) ----
 // See README.md for the important Vercel persistence caveat.
@@ -443,9 +449,19 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
+// ---- Backup page for unexpected server errors ----
+app.get("/backup", (req, res) => res.sendFile(path.join(__dirname, "public", "backup.html")));
+
 // ---- 404 ----
 app.use((req, res) => {
   res.status(404).send("Page not found.");
+});
+
+// ---- Error handler: show the backup page instead of a blank 500 ----
+app.use((err, req, res, next) => {
+  console.error("Unhandled error:", err.message);
+  if (res.headersSent) return next(err);
+  res.status(500).sendFile(path.join(__dirname, "public", "backup.html"));
 });
 
 app.listen(PORT, () => {
