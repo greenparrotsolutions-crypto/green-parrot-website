@@ -137,32 +137,36 @@ router.post("/login", async (req, res) => {
 });
 
 // Protected dashboard
-router.get("/dashboard", requireAdmin, (req, res) => {
-  res.render("admin/dashboard", {
-    admin: req.admin,
-  });
-});
-
-// Clients Management
-router.get("/clients", requireAdmin, async (req, res) => {
+router.get("/dashboard", requireAdmin, async (req, res) => {
+  let newLeads = null; // null = could not load (e.g. leads table not created yet)
   try {
-    const clients = await supabaseRequest(
-      "/rest/v1/clients?select=*&order=display_order.asc,created_at.desc",
+    const rows = await supabaseRequest(
+      "/rest/v1/leads?select=id&status=eq.new&limit=1000",
       { method: "GET" },
       req.adminToken
     );
-
-    res.render("admin/clients", {
-      admin: req.admin,
-      clients,
-      error: null
-    });
-
+    newLeads = Array.isArray(rows) ? rows.length : null;
   } catch (error) {
-    console.error("Clients loading failed:", error.message);
-
-    res.status(500).send("Unable to load clients. Please try again.");
+    console.error("Dashboard lead count failed:", error.message);
   }
+
+  let pendingInfluencers = null;
+  try {
+    const rows = await supabaseRequest(
+      "/rest/v1/influencers?select=id&status=eq.pending&limit=1000",
+      { method: "GET" },
+      req.adminToken
+    );
+    pendingInfluencers = Array.isArray(rows) ? rows.length : null;
+  } catch (error) {
+    console.error("Dashboard influencer count failed:", error.message);
+  }
+
+  res.render("admin/dashboard", {
+    admin: req.admin,
+    newLeads,
+    pendingInfluencers,
+  });
 });
 
 // Logout
@@ -173,5 +177,11 @@ router.post("/logout", (req, res) => {
 
 // Media library (image uploads)
 require("./adminMedia")(router, requireAdmin);
+
+// Leads, clients, portfolio and service pages
+require("./adminContent")(router, requireAdmin);
+
+// Models & influencers (applications, profiles, WhatsApp contact)
+require("./adminInfluencers")(router, requireAdmin);
 
 module.exports = router;

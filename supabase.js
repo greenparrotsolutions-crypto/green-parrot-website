@@ -5,9 +5,6 @@ require("dotenv").config({ override: true });
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
-console.log("Supabase URL:", SUPABASE_URL);
-console.log("Supabase key prefix:", SUPABASE_KEY?.slice(0, 15));
-console.log("Supabase key length:", SUPABASE_KEY?.length);
 
 // Check configuration
 if (!SUPABASE_URL || !SUPABASE_KEY) {
@@ -32,7 +29,10 @@ async function supabaseRequest(endpoint, options = {}, accessToken = null) {
   });
 
   const text = await response.text();
-  const data = text ? JSON.parse(text) : null;
+  let data = null;
+  if (text) {
+    try { data = JSON.parse(text); } catch { data = { message: text.slice(0, 200) }; }
+  }
 
   if (!response.ok) {
     throw new Error(

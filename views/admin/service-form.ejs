@@ -1,0 +1,83 @@
+<%- include('partials/top', { title: 'Edit: ' + service.title, subtitle: 'Changes appear on the live page within about 30 seconds.', active: 'services' }) %>
+<style>
+  .item{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:start;margin-bottom:10px}
+  .item input,.item textarea{width:100%;padding:10px 12px;border:1px solid #d5dfd9;border-radius:7px;font:inherit;background:#fff}
+  .item textarea{min-height:64px;resize:vertical}
+  .list-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}
+  .list-head h3{font-size:16px}
+  @media(max-width:700px){.item{grid-template-columns:1fr}}
+</style>
+<div id="msg" class="flash" style="display:none"></div>
+<form id="svcForm" class="stack">
+  <div class="card">
+    <h3 style="margin-bottom:4px">Page header</h3>
+    <label for="title">Service name (used in the browser tab and the closing call-to-action)</label>
+    <input type="text" id="title" maxlength="120" value="<%= service.title %>">
+    <label for="heading">Main heading</label>
+    <input type="text" id="heading" maxlength="160" value="<%= service.heading %>">
+    <label for="description">Intro paragraph under the heading (also used for search engines)</label>
+    <textarea id="description" maxlength="400"><%= service.description %></textarea>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:4px">Overview section</h3>
+    <label for="introTitle">Section heading</label>
+    <input type="text" id="introTitle" maxlength="160" value="<%= service.introTitle %>">
+    <label for="intro">Section text</label>
+    <textarea id="intro" maxlength="400"><%= service.intro %></textarea>
+  </div>
+
+  <% [['offerings','What we offer','Capability cards'],['benefits','Benefits','Benefit cards'],['process','Our process','Numbered steps']].forEach(function(sec) { %>
+  <div class="card" data-list="<%= sec[0] %>">
+    <div class="list-head"><div><h3><%= sec[1] %></h3><span class="muted"><%= sec[2] %> · up to 8</span></div>
+      <button type="button" class="btn light sm add">+ Add item</button></div>
+    <div class="rows">
+      <% (service[sec[0]] || []).forEach(function(it) { %>
+        <div class="item">
+          <input type="text" class="it" maxlength="100" placeholder="Title" value="<%= it.title %>">
+          <textarea class="id" maxlength="300" placeholder="Description"><%= it.description %></textarea>
+          <button type="button" class="btn danger sm rm">Remove</button>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <% }) %>
+
+  <div class="actions" style="margin-top:0">
+    <button class="btn" type="submit" id="saveBtn">Save changes</button>
+    <a class="btn light" href="/admin/services">Back</a>
+    <a class="btn light" href="/services/<%= slug %>" target="_blank" rel="noopener">View live page ↗</a>
+  </div>
+</form>
+<script>
+(function(){
+  var form=document.getElementById('svcForm'),msg=document.getElementById('msg'),btn=document.getElementById('saveBtn');
+  function say(t,c){msg.className='flash '+c;msg.innerHTML='';
+    (Array.isArray(t)?t:[t]).forEach(function(l,i){if(i)msg.appendChild(document.createElement('br'));msg.appendChild(document.createTextNode(l))});
+    msg.style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+  function rowHtml(){var d=document.createElement('div');d.className='item';
+    d.innerHTML='<input type="text" class="it" maxlength="100" placeholder="Title"><textarea class="id" maxlength="300" placeholder="Description"></textarea><button type="button" class="btn danger sm rm">Remove</button>';return d}
+  form.addEventListener('click',function(e){
+    if(e.target.classList.contains('add')){var rows=e.target.closest('[data-list]').querySelector('.rows');
+      if(rows.children.length>=8)return say('You can add up to 8 items per section.','err');rows.appendChild(rowHtml())}
+    if(e.target.classList.contains('rm'))e.target.closest('.item').remove();
+  });
+  function collect(){
+    var out={};['title','heading','description','introTitle','intro'].forEach(function(k){out[k]=document.getElementById(k).value});
+    form.querySelectorAll('[data-list]').forEach(function(box){
+      out[box.dataset.list]=Array.prototype.map.call(box.querySelectorAll('.item'),function(r){
+        return {title:r.querySelector('.it').value,description:r.querySelector('.id').value}});
+    });return out;
+  }
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();btn.disabled=true;btn.textContent='Saving…';
+    try{
+      var r=await fetch('/admin/services/<%= slug %>',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())});
+      var j=await r.json();
+      if(j.success)say('Saved. The live page updates within about 30 seconds.','ok');else say(j.errors||['Could not save.'],'err');
+    }catch(err){say('Network error. Please try again.','err')}
+    btn.disabled=false;btn.textContent='Save changes';
+  });
+})();
+</script>
+<%- include('partials/bottom') %>

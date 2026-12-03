@@ -1,0 +1,80 @@
+<%- include('partials/top', { title: 'Leads', subtitle: 'Enquiries from the contact form and the "request a call" pop-up.', active: 'leads' }) %>
+<style>
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .tab{padding:8px 14px;border-radius:20px;background:#fff;border:1px solid #dce5df;color:#26332b;text-decoration:none;font-size:13px}
+  .tab.on{background:#16784e;border-color:#16784e;color:#fff}
+  .tools{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .tools input{padding:8px 12px;border:1px solid #d5dfd9;border-radius:7px;font:inherit;font-size:13px;min-width:200px}
+  .lead{background:#fff;border-radius:12px;padding:20px;margin-bottom:14px}
+  .lead-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .lead-top h3{font-size:17px}.lead-top .muted{margin-top:3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:14px;margin-bottom:12px}
+  .grid b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#7b8a81;margin-bottom:2px}
+  .msg-box{background:#f4f7f5;border-radius:8px;padding:12px;font-size:14px;white-space:pre-wrap;word-break:break-word;margin-bottom:12px}
+  .lead-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+  .lead-foot textarea{flex:1;min-width:220px;min-height:54px;padding:9px 11px;border:1px solid #d5dfd9;border-radius:7px;font:inherit;font-size:13px;resize:vertical}
+  .lead-foot select{padding:9px 10px;border:1px solid #d5dfd9;border-radius:7px;font:inherit;font-size:13px}
+  .saved{color:#16784e;font-size:12px;align-self:center}
+</style>
+<div class="tabs">
+  <a class="tab <%= filter === 'all' ? 'on' : '' %>" href="/admin/leads">All (<%= counts.all %>)</a>
+  <% statuses.forEach(function(s) { %>
+    <a class="tab <%= filter === s ? 'on' : '' %>" href="/admin/leads?status=<%= s %>"><%= s.charAt(0).toUpperCase() + s.slice(1) %> (<%= counts[s] %>)</a>
+  <% }) %>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search name, business, phone…">
+    <a class="btn light sm" href="/admin/leads/export.csv">Export CSV</a>
+  </div>
+</div>
+
+<% if (!leads.length) { %>
+  <div class="card empty"><h2>No leads here yet</h2><p>New enquiries from your website will appear in this list.</p></div>
+<% } %>
+
+<% leads.forEach(function(l) {
+     var tel = String(l.phone || '').replace(/[^0-9+]/g, '');
+     var when = new Date(l.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }); %>
+  <div class="lead" data-id="<%= l.id %>" data-search="<%= [l.name, l.business, l.phone, l.email, l.service].join(' ').toLowerCase() %>">
+    <div class="lead-top">
+      <div><h3><%= l.name %> <span class="muted">· <%= l.business %></span></h3><div class="muted"><%= when %> IST</div></div>
+      <div><span class="badge <%= l.status %>"><%= l.status %></span></div>
+    </div>
+    <div class="grid">
+      <div><b>Phone</b><% if (tel) { %><a href="tel:<%= tel %>"><%= l.phone %></a><% } else { %><%= l.phone %><% } %></div>
+      <div><b>Email</b><% if (l.email) { %><a href="mailto:<%= l.email %>"><%= l.email %></a><% } else { %>—<% } %></div>
+      <div><b>Service</b><%= l.service %></div>
+      <div><b>Budget</b><%= l.budget || '—' %></div>
+    </div>
+    <% if (l.message) { %><div class="msg-box"><%= l.message %></div><% } %>
+    <div class="lead-foot">
+      <select class="st"><% statuses.forEach(function(s) { %><option value="<%= s %>" <%= l.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+      <textarea class="nt" maxlength="4000" placeholder="Private notes (only you see these)"><%= l.notes || '' %></textarea>
+      <button class="btn sm save" type="button">Save</button>
+      <button class="btn danger sm del" type="button">Delete</button>
+      <span class="saved" style="display:none">Saved ✓</span>
+    </div>
+  </div>
+<% }) %>
+
+<script>
+(function(){
+  async function post(url,body){var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});return r.json()}
+  document.addEventListener('click',async function(e){
+    var card=e.target.closest&&e.target.closest('.lead');if(!card)return;var id=card.dataset.id;
+    if(e.target.classList.contains('save')){
+      var j=await post('/admin/leads/'+id+'/update',{status:card.querySelector('.st').value,notes:card.querySelector('.nt').value});
+      if(!j.success)return alert(j.error||'Could not save.');
+      var b=card.querySelector('.badge');b.textContent=card.querySelector('.st').value;b.className='badge '+card.querySelector('.st').value;
+      var s=card.querySelector('.saved');s.style.display='inline';setTimeout(function(){s.style.display='none'},1800);
+    }
+    if(e.target.classList.contains('del')&&confirm('Delete this lead permanently?')){
+      var d=await post('/admin/leads/'+id+'/delete');d.success?card.remove():alert(d.error||'Could not delete.');
+    }
+  });
+  document.getElementById('q').addEventListener('input',function(e){
+    var q=e.target.value.toLowerCase().trim();
+    document.querySelectorAll('.lead').forEach(function(c){c.style.display=!q||c.dataset.search.indexOf(q)>-1?'':'none'});
+  });
+})();
+</script>
+<%- include('partials/bottom') %>

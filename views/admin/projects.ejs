@@ -1,0 +1,29 @@
+<%- include('partials/top', { title: 'Portfolio', subtitle: 'Website cards shown in "Our Portfolio" on the homepage.', active: 'projects' }) %>
+<p style="margin-bottom:18px"><a href="/admin/projects/new" class="btn">+ Add Project</a></p>
+<div class="table-wrap">
+<% if (projects && projects.length) { %>
+  <table>
+    <thead><tr><th>Project</th><th>Section</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    <% projects.forEach(function(p) { %>
+      <tr>
+        <td><strong><%= p.title %></strong><br><span class="muted"><%= p.category || '' %></span>
+          <br><a class="muted" href="<%= p.project_url %>" target="_blank" rel="noopener">Visit ↗</a></td>
+        <td><%= groups[p.group_key] || p.group_key %></td>
+        <td><%= p.display_order == null ? 0 : p.display_order %></td>
+        <td><span class="badge <%= p.is_published ? '' : 'off' %>"><%= p.is_published ? 'Published' : 'Hidden' %></span></td>
+        <td>
+          <a class="btn light sm" href="/admin/projects/<%= p.id %>/edit">Edit</a>
+          <form class="inline" method="POST" action="/admin/projects/<%= p.id %>/toggle"><button class="btn light sm"><%= p.is_published ? 'Hide' : 'Publish' %></button></form>
+          <form class="inline" method="POST" action="/admin/projects/<%= p.id %>/delete" onsubmit="return confirm('Delete this project permanently?')"><button class="btn danger sm">Delete</button></form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+<% } else { %>
+  <div class="empty"><h2>No projects yet</h2><p>Add a project, or run <code>supabase/backend-setup.sql</code> to import the current six.</p></div>
+<% } %>
+</div>
+<p class="muted" style="margin-top:14px">If every project is hidden, the portfolio cards disappear from the homepage.</p>
+<%- include('partials/bottom') %>

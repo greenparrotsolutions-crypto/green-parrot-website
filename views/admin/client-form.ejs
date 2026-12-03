@@ -1,0 +1,24 @@
+<%- include('partials/top', { title: record.id ? 'Edit Client' : 'Add Client', subtitle: 'Upload logos in the Media Library, then paste the image link here.', active: 'clients' }) %>
+<div class="card">
+<form class="stack" method="POST" action="/admin/clients/save">
+  <input type="hidden" name="id" value="<%= record.id || '' %>">
+  <label for="name">Client name *</label>
+  <input type="text" id="name" name="name" required maxlength="120" value="<%= record.name || '' %>">
+  <div class="row2">
+    <div><label for="industry">Industry</label>
+      <input type="text" id="industry" name="industry" maxlength="120" value="<%= record.industry || '' %>"></div>
+    <div><label for="display_order">Display order (lower shows first)</label>
+      <input type="number" id="display_order" name="display_order" min="0" max="9999" value="<%= record.display_order || 0 %>"></div>
+  </div>
+  <label for="logo_url">Logo link</label>
+  <input type="url" id="logo_url" name="logo_url" placeholder="https://…" value="<%= record.logo_url || '' %>">
+  <p class="muted" style="margin-top:6px"><a href="/admin/media" target="_blank">Open Media Library ↗</a> → upload → “Copy link”.</p>
+  <label for="website_url">Website link</label>
+  <input type="url" id="website_url" name="website_url" placeholder="https://…" value="<%= record.website_url || '' %>">
+  <label for="description">Short description</label>
+  <textarea id="description" name="description" maxlength="600"><%= record.description || '' %></textarea>
+  <label class="check"><input type="checkbox" name="is_published" <%= record.is_published ? 'checked' : '' %>> Show on the website</label>
+  <div class="actions"><button class="btn" type="submit">Save client</button><a class="btn light" href="/admin/clients">Cancel</a></div>
+</form>
+</div>
+<%- include('partials/bottom') %>

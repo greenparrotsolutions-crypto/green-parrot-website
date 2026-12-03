@@ -1,0 +1,94 @@
+<%- include('partials/top', { title: person.id ? 'Edit: ' + (person.full_name || 'profile') : 'Add Influencer / Model', subtitle: 'Fields marked * are shown on the public profile, except phone and notes, which stay private.', active: 'influencers' }) %>
+<div class="card">
+<form class="stack" method="POST" action="/admin/influencers/save" id="infForm">
+  <input type="hidden" name="id" value="<%= person.id || '' %>">
+  <input type="hidden" name="had_consent_at" value="<%= person.consent_at || '' %>">
+  <input type="hidden" name="photo_url" id="photo_url" value="<%= person.photo_url || '' %>">
+
+  <div class="row2">
+    <div><label for="full_name">Full name *</label><input type="text" id="full_name" name="full_name" required maxlength="100" value="<%= person.full_name || '' %>"></div>
+    <div><label for="profile_type">Type *</label>
+      <select id="profile_type" name="profile_type"><% Object.keys(types).forEach(function(k) { %><option value="<%= k %>" <%= person.profile_type === k ? 'selected' : '' %>><%= types[k] %></option><% }) %></select></div>
+  </div>
+
+  <label>Photo</label>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <img id="photoPrev" alt="" src="<%= person.photo_url || '' %>" style="width:90px;height:112px;object-fit:cover;border-radius:8px;background:#e7f1ea;<%= person.photo_url ? '' : 'display:none' %>">
+    <div><input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"> <span class="muted" id="photoMsg"></span>
+      <p class="muted" style="margin-top:6px">Uploads automatically and is resized to 1200px.</p></div>
+  </div>
+
+  <div class="row2">
+    <div><label for="phone">Phone / WhatsApp * <span class="muted">(private — only you see this)</span></label>
+      <input type="text" id="phone" name="phone" required maxlength="30" placeholder="+91 98765 43210" value="<%= person.phone || '' %>">
+      <% if (person.wa) { %><p style="margin-top:8px"><a class="btn sm" style="background:#25a95c" href="<%= person.wa %>" target="_blank" rel="noopener">💬 Message on WhatsApp</a></p><% } %></div>
+    <div><label for="city">City *</label><input type="text" id="city" name="city" required maxlength="60" value="<%= person.city || '' %>"></div>
+  </div>
+
+  <label for="service_areas">Serviceable areas <span class="muted">(comma separated; blank = city only)</span></label>
+  <input type="text" id="service_areas" name="service_areas" value="<%= (person.service_areas || []).join(', ') %>" placeholder="Chennai, Bangalore, Coimbatore">
+
+  <label>Interested fields * <span class="muted">(1–8)</span></label>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 18px">
+    <% interests.forEach(function(i) { %>
+      <label style="display:flex;gap:6px;align-items:center;font-weight:normal;margin:0"><input type="checkbox" name="interests" value="<%= i %>" <%= (person.interests || []).includes(i) ? 'checked' : '' %>> <%= i %></label>
+    <% }) %>
+  </div>
+
+  <div class="row2">
+    <div><label for="instagram_handle">Instagram username *</label><input type="text" id="instagram_handle" name="instagram_handle" required maxlength="80" placeholder="@yourname" value="<%= person.instagram_handle || '' %>"></div>
+    <div><label for="followers">Followers (approx.)</label><input type="text" id="followers" name="followers" inputmode="numeric" value="<%= person.followers == null ? '' : person.followers %>"></div>
+  </div>
+
+  <label for="about">About *</label>
+  <textarea id="about" name="about" maxlength="1500" required><%= person.about || '' %></textarea>
+  <label for="past_work">Past work</label>
+  <textarea id="past_work" name="past_work" maxlength="1500"><%= person.past_work || '' %></textarea>
+  <label for="work_links">Work links <span class="muted">(one per line, up to 5)</span></label>
+  <textarea id="work_links" name="work_links" style="min-height:70px"><%= (person.work_links || []).join('\n') %></textarea>
+
+  <label class="check"><input type="checkbox" name="ready_to_collaborate" value="on" <%= person.ready_to_collaborate ? 'checked' : '' %>> Ready to collaborate</label>
+
+  <hr style="margin:26px 0 6px;border:0;border-top:1px solid #edf1ee">
+  <div class="row2">
+    <div><label for="status">Status</label>
+      <select id="status" name="status"><% statuses.forEach(function(s) { %><option value="<%= s %>" <%= person.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+      <p class="muted" style="margin-top:6px">Only “approved” profiles appear on the website.</p></div>
+    <div><label class="check" style="margin-top:30px"><input type="checkbox" name="consent" <%= person.consent_at ? 'checked' : '' %>> This person has agreed to be shown publicly (and is 18+)<% if (person.consent_at) { %> — recorded <%= new Date(person.consent_at).toLocaleDateString('en-IN') %><% } %></label></div>
+  </div>
+  <label for="admin_notes">Private notes</label>
+  <textarea id="admin_notes" name="admin_notes" maxlength="4000" placeholder="Only admins can see this"><%= person.admin_notes || '' %></textarea>
+
+  <div class="actions"><button class="btn" type="submit">Save</button><a class="btn light" href="/admin/influencers">Cancel</a></div>
+</form>
+</div>
+<script>
+(function () {
+  var file = document.getElementById('photoFile'), msg = document.getElementById('photoMsg'),
+      prev = document.getElementById('photoPrev'), hidden = document.getElementById('photo_url');
+  function resize(f) {
+    return new Promise(function (ok, bad) {
+      var u = URL.createObjectURL(f), img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = function () { bad(new Error('Could not read that image.')); };
+      img.src = u;
+    });
+  }
+  file.addEventListener('change', function () {
+    var f = file.files[0]; if (!f) return;
+    msg.textContent = 'Uploading…';
+    resize(f).then(function (data) {
+      return fetch('/admin/influencers/photo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: data }) });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.success) throw new Error(j.error || 'Upload failed');
+      hidden.value = j.url; prev.src = j.url; prev.style.display = ''; msg.textContent = 'Uploaded ✓ (remember to Save)';
+    }).catch(function (e) { msg.textContent = e.message; });
+  });
+})();
+</script>
+<%- include('partials/bottom') %>

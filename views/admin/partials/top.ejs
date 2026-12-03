@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= title %> | Green Parrot Admin</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:Arial,sans-serif;background:#f4f7f5;color:#26332b;font-size:15px}
+    a{color:#16784e}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:250px;background:#123c2b;color:#fff;padding:30px 20px;flex-shrink:0}
+    .brand{font-size:21px;font-weight:bold;margin-bottom:8px}.brand span{color:#7ed957}
+    .sidebar small{color:#c1d3c7}
+    .nav-title{margin:34px 0 14px;color:#9db8a7;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+    .nav-item{display:block;padding:13px 14px;margin-bottom:7px;border-radius:7px;color:#e4eee7;text-decoration:none;font-size:14px}
+    .nav-item.active,.nav-item:hover{background:#24583e;color:#fff}
+    .main{flex:1;min-width:0;padding:30px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px;flex-wrap:wrap}
+    .topbar h1{font-size:26px;margin-bottom:6px}.topbar p{color:#718078;font-size:14px}
+    .btn{display:inline-block;background:#16784e;color:#fff;padding:11px 18px;border-radius:7px;text-decoration:none;border:0;cursor:pointer;font-size:14px;font-family:inherit}
+    .btn:hover{background:#12633f}
+    .btn.light{background:#e4ece7;color:#18332a}.btn.light:hover{background:#d6e2da}
+    .btn.danger{background:#fff;color:#b43a3a;border:1px solid #efc9c9}.btn.danger:hover{background:#fce9e9}
+    .btn.sm{padding:7px 12px;font-size:13px}
+    .card{background:#fff;border-radius:12px;padding:22px;margin-bottom:20px}
+    .table-wrap{background:#fff;border-radius:12px;padding:8px 20px;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:640px}
+    th,td{padding:14px 10px;text-align:left;border-bottom:1px solid #edf1ee;vertical-align:middle}
+    th{color:#64756c;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+    tr:last-child td{border-bottom:0}
+    .badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;background:#e2f5e9;color:#16784e}
+    .badge.off{background:#fce9e9;color:#b43a3a}
+    .badge.new{background:#fff3d6;color:#8a6100}.badge.contacted{background:#e1ecfb;color:#245aa6}
+    .badge.won{background:#e2f5e9;color:#16784e}.badge.lost{background:#eceeed;color:#66726b}
+    .flash{padding:13px 16px;border-radius:8px;margin-bottom:20px;font-size:14px}
+    .flash.ok{background:#e2f5e9;color:#146b45}.flash.err{background:#fce9e9;color:#a13030}
+    .empty{text-align:center;padding:45px 15px;color:#748078}
+    .muted{color:#718078;font-size:13px}
+    .thumb{width:55px;height:45px;object-fit:contain;border-radius:5px;background:#f0f4f1}
+    form.stack label{display:block;font-weight:bold;font-size:13px;margin:16px 0 6px}
+    form.stack input[type=text],form.stack input[type=url],form.stack input[type=number],form.stack select,form.stack textarea{
+      width:100%;padding:11px 12px;border:1px solid #d5dfd9;border-radius:7px;font:inherit;background:#fff}
+    form.stack textarea{min-height:90px;resize:vertical}
+    form.stack input:focus,form.stack select:focus,form.stack textarea:focus{outline:2px solid #bfe3cf;border-color:#16784e}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .check{display:flex;align-items:center;gap:8px;margin-top:20px}.check input{width:auto}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+    .inline{display:inline}
+    @media(max-width:860px){.layout{flex-direction:column}.sidebar{width:100%;padding:18px}.nav-title{margin:18px 0 10px}.main{padding:18px}.row2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">GREEN <span>PARROT</span></div>
+    <small>Solutions Admin Panel</small>
+    <div class="nav-title">Main Menu</div>
+    <a href="/admin/dashboard" class="nav-item <%= active === 'dashboard' ? 'active' : '' %>">🏠 Dashboard</a>
+    <a href="/admin/leads" class="nav-item <%= active === 'leads' ? 'active' : '' %>">📩 Leads</a>
+    <a href="/admin/clients" class="nav-item <%= active === 'clients' ? 'active' : '' %>">🤝 Our Clients</a>
+    <a href="/admin/influencers" class="nav-item <%= active === 'influencers' ? 'active' : '' %>">⭐ Influencers</a>
+    <a href="/admin/projects" class="nav-item <%= active === 'projects' ? 'active' : '' %>">💻 Portfolio</a>
+    <a href="/admin/services" class="nav-item <%= active === 'services' ? 'active' : '' %>">🛠 Service Pages</a>
+    <a href="/admin/media" class="nav-item <%= active === 'media' ? 'active' : '' %>">🖼️ Media Library</a>
+    <a href="/" target="_blank" class="nav-item">↗ View website</a>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1><%= title %></h1>
+        <% if (typeof subtitle !== 'undefined' && subtitle) { %><p><%= subtitle %></p><% } %>
+      </div>
+      <form action="/admin/logout" method="POST"><button type="submit" class="btn light">Log Out</button></form>
+    </div>
+    <% if (typeof flash !== 'undefined' && flash) { %>
+      <div class="flash <%= flash.type %>"><%= flash.text %></div>
+    <% } %>

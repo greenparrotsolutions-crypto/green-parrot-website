@@ -58,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
       email: "",
       budget: "",
       message: `Requested a call back about: ${serviceInput.value}`,
+      website_hp: (form.elements.website_hp || {}).value || "",
     };
 
     const missing = [];

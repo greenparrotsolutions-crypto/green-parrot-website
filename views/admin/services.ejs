@@ -1,0 +1,22 @@
+<%- include('partials/top', { title: 'Service Pages', subtitle: 'Edit the text on each /services page. Originals can always be restored.', active: 'services' }) %>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Service</th><th>Page</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    <% list.forEach(function(s) { %>
+      <tr>
+        <td><strong><%= s.title %></strong></td>
+        <td><a href="/services/<%= s.slug %>" target="_blank" rel="noopener">/services/<%= s.slug %> ↗</a></td>
+        <td><% if (s.edited) { %><span class="badge contacted">Edited</span><% } else { %><span class="badge lost">Original</span><% } %></td>
+        <td>
+          <a class="btn light sm" href="/admin/services/<%= s.slug %>/edit">Edit</a>
+          <% if (s.edited) { %>
+            <form class="inline" method="POST" action="/admin/services/<%= s.slug %>/reset" onsubmit="return confirm('Discard your edits and restore the original text?')"><button class="btn danger sm">Restore original</button></form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/bottom') %>

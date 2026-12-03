@@ -222,13 +222,13 @@
     <a href="#website" class="nav-item">🌐 Website Content</a>
     <a href="/admin/clients" class="nav-item">🤝 Our Clients</a>
     <a href="/admin/media" class="nav-item">🖼️ Media Library</a>
-    <a href="#portfolio" class="nav-item">💻 Portfolio</a>
+    <a href="/admin/projects" class="nav-item">💻 Portfolio</a>
     <a href="#team" class="nav-item">👥 Team Members</a>
-    <a href="#influencers" class="nav-item">⭐ Influencers</a>
-    <a href="#services" class="nav-item">🛠 Services</a>
+    <a href="/admin/influencers" class="nav-item">⭐ Influencers<% if (pendingInfluencers) { %> (<%= pendingInfluencers %> to review)<% } %></a>
+    <a href="/admin/services" class="nav-item">🛠 Service Pages</a>
     <a href="#testimonials" class="nav-item">💬 Testimonials</a>
     <a href="#blog" class="nav-item">📝 Blog Posts</a>
-    <a href="#enquiries" class="nav-item">📩 Enquiries</a>
+    <a href="/admin/leads" class="nav-item">📩 Leads<% if (newLeads) { %> (<%= newLeads %> new)<% } %></a>
   </aside>
 
   <main class="main">
@@ -262,17 +262,17 @@
         <p>Manage homepage, about page, contact details and website images.</p>
       </div>
 
-      <div class="card" id="clients">
+      <a class="card" id="clients" href="/admin/clients" style="display:block;text-decoration:none;color:inherit">
         <div class="card-icon">🤝</div>
         <h3>Our Clients</h3>
         <p>Add client logos, descriptions, information and individual pages.</p>
-      </div>
+      </a>
 
-      <div class="card" id="portfolio">
+      <a class="card" id="portfolio" href="/admin/projects" style="display:block;text-decoration:none;color:inherit">
         <div class="card-icon">💻</div>
         <h3>Portfolio Projects</h3>
         <p>Manage projects, screenshots, descriptions and website links.</p>
-      </div>
+      </a>
 
       <div class="card" id="team">
         <div class="card-icon">👥</div>
@@ -280,17 +280,18 @@
         <p>Add team profiles, photos, roles, biographies and social links.</p>
       </div>
 
-      <div class="card" id="influencers">
+      <a class="card" id="influencers" href="/admin/influencers" style="display:block;text-decoration:none;color:inherit">
         <div class="card-icon">⭐</div>
         <h3>Influencer Management</h3>
         <p>Manage influencer profiles, images and homepage display.</p>
-      </div>
+        <% if (pendingInfluencers) { %><p style="margin-top:10px"><strong style="color:#8a6100"><%= pendingInfluencers %> to review</strong></p><% } %>
+      </a>
 
-      <div class="card" id="services">
+      <a class="card" id="services" href="/admin/services" style="display:block;text-decoration:none;color:inherit">
         <div class="card-icon">🛠</div>
         <h3>Services</h3>
-        <p>Manage service descriptions, images and service page content.</p>
-      </div>
+        <p>Edit the text on each service page.</p>
+      </a>
 
       <div class="card" id="testimonials">
         <div class="card-icon">💬</div>
@@ -304,11 +305,12 @@
         <p>Create, edit and publish blog articles.</p>
       </div>
 
-      <div class="card" id="enquiries">
+      <a class="card" id="enquiries" href="/admin/leads" style="display:block;text-decoration:none;color:inherit">
         <div class="card-icon">📩</div>
         <h3>Customer Enquiries</h3>
         <p>View and manage enquiries received through your website.</p>
-      </div>
+        <% if (newLeads) { %><p style="margin-top:10px"><strong style="color:#8a6100"><%= newLeads %> new</strong></p><% } %>
+      </a>
 
     </div>
 
@@ -316,7 +318,7 @@
       <strong>Admin account:</strong>
       <%= admin.email || "Administrator" %>
       <br><br>
-      Content management modules will be connected to your database step by step.
+      Leads, clients, portfolio and service pages are live. Other modules will be connected step by step.
     </div>
 
   </main>

@@ -17,6 +17,10 @@ Open http://localhost:3000
 green-parrot-solutions/
 ├── server.js
 ├── package.json
+├── content.js / servicePages.js   (public content + defaults)
+├── leads.js                      (contact-form handling)
+├── admin.js / adminContent.js / adminMedia.js
+├── supabase/ (SQL setup files)
 ├── .env
 ├── .gitignore
 ├── vercel.json
@@ -29,41 +33,66 @@ green-parrot-solutions/
 │   ├── index.ejs
 │   ├── legal.ejs
 │   └── partials/ (header.ejs, footer.ejs)
-└── data/
-    └── leads.json
 ```
 
-## IMPORTANT: storage caveat before you rely on this for real leads
+## Backend (Supabase)
 
-Contact form submissions are stored in `data/leads.json`, a plain JSON
-file, instead of SQLite. This was a deliberate choice — SQLite needs a
-native binary that frequently fails to build on serverless platforms
-like Vercel — but it comes with its own real limitation:
+Environment variables (`.env` locally, Project Settings → Environment Variables on Vercel):
 
-**If this app is deployed to Vercel specifically, `data/leads.json`
-writes may not persist.** Vercel's serverless functions have a
-read-only/ephemeral filesystem at runtime — a lead saved in one request
-is not guaranteed to still be there on the next request, and will
-definitely be wiped on every redeploy.
+```
+SUPABASE_URL=...
+SUPABASE_PUBLISHABLE_KEY=...
+GMAIL_USER=...
+GMAIL_APP_PASSWORD=...
+```
 
-This is fine for local development and for any host with a real,
-persistent filesystem (Railway, Render, a traditional VPS, etc.). It is
-**not reliable for capturing real client leads if deployed to Vercel.**
+**One-time database setup:** open Supabase → SQL Editor and run
+`supabase/backend-setup.sql` (safe to re-run). It creates the `leads`,
+`portfolio_projects` and `service_pages` tables, adds the columns the admin needs to
+`clients`, sets row-level-security policies, and imports your current six
+portfolio projects. `supabase/media-setup.sql` (image bucket) is separate and
+already run.
 
-### Before this goes live for real leads, do one of:
+What the admin (`/admin`) manages:
 
-1. **Host it somewhere with persistent storage** — Railway or Render
-   are both simple, low-cost options for a small Express app like this,
-   and `data/leads.json` will work exactly as-is.
-2. **Keep it on Vercel, but change where leads go** — swap the
-   `saveLead()` function in `server.js` for something that doesn't rely
-   on the local filesystem: sending an email (e.g. via Resend or
-   Nodemailer + an SMTP provider), posting to a Google Sheets webhook,
-   or writing to a real hosted database (Supabase, Postgres, etc.).
+| Page | What it does |
+|------|--------------|
+| Leads | Every contact-form / call-back enquiry. Set status, add private notes, search, export CSV. |
+| Our Clients | Logos/profiles shown in the homepage "Our Clients" section. |
+| Portfolio | Website cards on the homepage (live preview, or an uploaded image). |
+| Service Pages | Edit the text of each `/services/...` page; "Restore original" undoes edits. |
+| Media Library | Upload images, copy their links into the forms above. |
 
-Either is a small, contained change — the validation and response
-logic in `server.js` doesn't need to change, only the `saveLead`
-function's internals.
+How it stays safe:
+
+- Enquiries are saved to Supabase **and** emailed. The visitor sees success if either
+  works, so a Gmail problem no longer loses a lead.
+- Public pages fall back to built-in content (`servicePages.js`, `content.js`) if
+  Supabase is unreachable or the tables don't exist yet, so the site never goes down
+  because of the database.
+- Admin edits show on the live site within ~30 seconds.
+- The contact API has a hidden spam-trap field, a per-IP rate limit and input
+  validation; lead emails are HTML-escaped.
+
+## Models & Influencers
+
+**One-time setup:** run `supabase/influencers-setup.sql` in the Supabase SQL Editor (safe to re-run).
+
+| URL | Who | What |
+|-----|-----|------|
+| `/join` | Public (send this link to people) | Application form: photo, phone, city, service areas, interests, Instagram, past work, ready-to-collaborate, about, consent |
+| `/models` | Public | Search by name/Instagram, serviceable area, interested field, type, ready-to-collaborate |
+| `/models/<slug>` | Public | Full profile page for one approved person |
+| `/admin/influencers` | Admins | Review applications, add profiles, filter, WhatsApp/call, approve/hide/delete |
+
+How it works:
+
+- New applications are saved as **pending** and you get an email. Nothing is public until an admin clicks **Approve**.
+- **Phone numbers are private at the database level**: the public database role has no permission to read the `phone`, `admin_notes` or `consent_at` columns. They appear only in the admin panel.
+- Applicants must confirm they are 18+ and agree to public display; the consent time is stored. Admins cannot approve a profile without recorded consent.
+- Photos are checked (real JPG/PNG/WebP, max 3 MB), resized in the browser, and stored in the public `influencer-photos` bucket. Deleting a profile also deletes its photo.
+- The interest categories live in `influencers.js` (`INTERESTS`) — edit that list to add or rename fields.
+- The form is limited to 4 submissions per hour per IP and has a hidden spam-trap field.
 
 ## Deploying to Vercel (works, with the caveat above)
 

@@ -1,0 +1,32 @@
+<%- include('partials/top', { title: project.id ? 'Edit Project' : 'Add Project', subtitle: 'By default the card shows a live preview of the website. Add a preview image to show a picture instead.', active: 'projects' }) %>
+<div class="card">
+<form class="stack" method="POST" action="/admin/projects/save">
+  <input type="hidden" name="id" value="<%= project.id || '' %>">
+  <label for="title">Project name *</label>
+  <input type="text" id="title" name="title" required maxlength="120" value="<%= project.title || '' %>">
+  <div class="row2">
+    <div><label for="category">Category</label>
+      <input type="text" id="category" name="category" maxlength="120" placeholder="e.g. Hospitality" value="<%= project.category || '' %>"></div>
+    <div><label for="group_key">Homepage section</label>
+      <select id="group_key" name="group_key">
+        <% Object.keys(groups).forEach(function(k) { %>
+          <option value="<%= k %>" <%= project.group_key === k ? 'selected' : '' %>><%= groups[k] %></option>
+        <% }) %>
+      </select></div>
+  </div>
+  <label for="project_url">Website link *</label>
+  <input type="url" id="project_url" name="project_url" required placeholder="https://…" value="<%= project.project_url || '' %>">
+  <label for="image_url">Preview image link (optional)</label>
+  <input type="url" id="image_url" name="image_url" placeholder="https://…" value="<%= project.image_url || '' %>">
+  <p class="muted" style="margin-top:6px"><a href="/admin/media" target="_blank">Open Media Library ↗</a> → folder “portfolio” → “Copy link”.</p>
+  <label for="description">Short description</label>
+  <textarea id="description" name="description" maxlength="600"><%= project.description || '' %></textarea>
+  <div class="row2">
+    <div><label for="display_order">Display order (lower shows first)</label>
+      <input type="number" id="display_order" name="display_order" min="0" max="9999" value="<%= project.display_order || 0 %>"></div>
+  </div>
+  <label class="check"><input type="checkbox" name="is_published" <%= project.is_published ? 'checked' : '' %>> Show on the website</label>
+  <div class="actions"><button class="btn" type="submit">Save project</button><a class="btn light" href="/admin/projects">Cancel</a></div>
+</form>
+</div>
+<%- include('partials/bottom') %>

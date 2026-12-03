@@ -671,6 +671,79 @@
       font-size: 13px;
     }
 
+    .gp-client-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .gp-client-card {
+      padding: 26px 22px;
+      border: 1px solid rgba(19,150,87,.16);
+      border-radius: 22px;
+      background: rgba(255,255,255,.9);
+      text-align: center;
+    }
+
+    .gp-client-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 74px;
+      margin-bottom: 16px;
+    }
+
+    .gp-client-logo img {
+      max-width: 100%;
+      max-height: 74px;
+      object-fit: contain;
+    }
+
+    .gp-client-initial {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #e2f5e9;
+      color: #139657;
+      font-family: "Manrope",sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .gp-client-card h3 {
+      margin: 0 0 4px;
+      color: #173021;
+      font-family: "Manrope",sans-serif;
+      font-size: 17px;
+    }
+
+    .gp-client-industry {
+      display: block;
+      margin-bottom: 8px;
+      color: #139657;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .gp-client-card p {
+      margin: 0 0 10px;
+      color: #78887d;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .gp-client-link {
+      color: #139657;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     /* PORTFOLIO */
 
     .gp-portfolio {
@@ -750,6 +823,14 @@
       border: 0;
       background: #fff;
       pointer-events: none;
+    }
+
+    .gp-project-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
     }
 
     .gp-preview-label {
@@ -1616,11 +1697,33 @@
           </p>
         </div>
 
+        <% if (clients && clients.length) { %>
+          <div class="gp-client-grid">
+            <% clients.forEach(function(c) { %>
+              <article class="gp-client-card gp-reveal">
+                <div class="gp-client-logo">
+                  <% if (c.logo_url) { %>
+                    <img src="<%= c.logo_url %>" alt="<%= c.name %> logo" loading="lazy">
+                  <% } else { %>
+                    <span class="gp-client-initial"><%= c.name.charAt(0).toUpperCase() %></span>
+                  <% } %>
+                </div>
+                <h3><%= c.name %></h3>
+                <% if (c.industry) { %><span class="gp-client-industry"><%= c.industry %></span><% } %>
+                <% if (c.description) { %><p><%= c.description %></p><% } %>
+                <% if (c.website_url) { %>
+                  <a class="gp-client-link" href="<%= c.website_url %>" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+                <% } %>
+              </article>
+            <% }) %>
+          </div>
+        <% } else { %>
         <div class="gp-client-empty gp-reveal">
           <i data-lucide="building-2"></i>
           <h3>Our Client Showcase Is Growing</h3>
           <p>Client logos and individual client profiles will appear here.</p>
         </div>
+        <% } %>
       </div>
     </section>
 
@@ -1645,107 +1748,40 @@
           </p>
         </div>
 
-        <!-- SERVICE WEBSITES -->
+        <% [
+          { key: "website",   title: "Business & Service Websites", tag: "01 / WEBSITE DEVELOPMENT", label: "SERVICE WEBSITE" },
+          { key: "ecommerce", title: "Ecommerce Websites",          tag: "02 / ONLINE STORES",       label: "ECOMMERCE" }
+        ].forEach(function(group) {
+             var items = projects.filter(function(p) { return p.group_key === group.key; });
+             if (!items.length) return; %>
         <div class="gp-portfolio-group">
           <div class="gp-subheading gp-reveal">
-            <h3>Business & Service Websites</h3>
-            <span>01 / WEBSITE DEVELOPMENT</span>
+            <h3><%= group.title %></h3>
+            <span><%= group.tag %></span>
           </div>
 
           <div class="gp-project-grid">
-
+            <% items.forEach(function(p) { %>
             <article class="gp-project-card gp-reveal">
               <div class="gp-project-preview">
-                <iframe src="https://www.nestbuild.co.nz/" title="Nest Build website preview" loading="lazy" tabindex="-1"></iframe>
-                <span class="gp-preview-label">SERVICE WEBSITE</span>
+                <% if (p.image_url) { %>
+                  <img src="<%= p.image_url %>" alt="<%= p.title %> website preview" loading="lazy">
+                <% } else { %>
+                  <iframe src="<%= p.project_url %>" title="<%= p.title %> website preview" loading="lazy" tabindex="-1"></iframe>
+                <% } %>
+                <span class="gp-preview-label"><%= group.label %></span>
               </div>
               <div class="gp-project-content">
-                <span class="gp-project-category">Construction / Container Homes</span>
-                <h4>Nest Build</h4>
-                <p>A business website showcasing container homes, building solutions and customer enquiries.</p>
-                <a class="gp-project-link" href="https://www.nestbuild.co.nz/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+                <% if (p.category) { %><span class="gp-project-category"><%= p.category %></span><% } %>
+                <h4><%= p.title %></h4>
+                <% if (p.description) { %><p><%= p.description %></p><% } %>
+                <a class="gp-project-link" href="<%= p.project_url %>" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
               </div>
             </article>
-
-            <article class="gp-project-card gp-reveal">
-              <div class="gp-project-preview">
-                <iframe src="https://www.manchestersuites.in/" title="Manchester Suites website preview" loading="lazy" tabindex="-1"></iframe>
-                <span class="gp-preview-label">SERVICE WEBSITE</span>
-              </div>
-              <div class="gp-project-content">
-                <span class="gp-project-category">Hospitality</span>
-                <h4>Manchester Suites</h4>
-                <p>A hospitality website designed to present accommodation and make it easier for customers to explore the property.</p>
-                <a class="gp-project-link" href="https://www.manchestersuites.in/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-              </div>
-            </article>
-
-            <article class="gp-project-card gp-reveal">
-              <div class="gp-project-preview">
-                <iframe src="https://www.amoragraphix.com/" title="Amora Graphix website preview" loading="lazy" tabindex="-1"></iframe>
-                <span class="gp-preview-label">SERVICE WEBSITE</span>
-              </div>
-              <div class="gp-project-content">
-                <span class="gp-project-category">Creative / Design</span>
-                <h4>Amora Graphix</h4>
-                <p>A creative business website presenting design services and helping potential customers discover the brand.</p>
-                <a class="gp-project-link" href="https://www.amoragraphix.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-              </div>
-            </article>
-
+            <% }) %>
           </div>
         </div>
-
-        <!-- ECOMMERCE WEBSITES -->
-        <div class="gp-portfolio-group">
-          <div class="gp-subheading gp-reveal">
-            <h3>Ecommerce Websites</h3>
-            <span>02 / ONLINE STORES</span>
-          </div>
-
-          <div class="gp-project-grid">
-
-            <article class="gp-project-card gp-reveal">
-              <div class="gp-project-preview">
-                <iframe src="https://sockmakers.com/" title="Sockmakers ecommerce website preview" loading="lazy" tabindex="-1"></iframe>
-                <span class="gp-preview-label">ECOMMERCE</span>
-              </div>
-              <div class="gp-project-content">
-                <span class="gp-project-category">Fashion / Ecommerce</span>
-                <h4>Sockmakers</h4>
-                <p>An online shopping experience with product management that makes adding and updating products easier through the backend.</p>
-                <a class="gp-project-link" href="https://sockmakers.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-              </div>
-            </article>
-
-            <article class="gp-project-card gp-reveal">
-              <div class="gp-project-preview">
-                <iframe src="https://dreampro.in/" title="DreamPro ecommerce website preview" loading="lazy" tabindex="-1"></iframe>
-                <span class="gp-preview-label">ECOMMERCE</span>
-              </div>
-              <div class="gp-project-content">
-                <span class="gp-project-category">Online Store</span>
-                <h4>DreamPro</h4>
-                <p>An ecommerce website designed to showcase products and provide customers with an online shopping experience.</p>
-                <a class="gp-project-link" href="https://dreampro.in/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-              </div>
-            </article>
-
-            <article class="gp-project-card gp-reveal">
-              <div class="gp-project-preview">
-                <iframe src="https://posterculture.in/" title="Poster Culture ecommerce website preview" loading="lazy" tabindex="-1"></iframe>
-                <span class="gp-preview-label">ECOMMERCE</span>
-              </div>
-              <div class="gp-project-content">
-                <span class="gp-project-category">Posters / Ecommerce</span>
-                <h4>Poster Culture</h4>
-                <p>An ecommerce experience for showcasing poster products and allowing customers to browse and shop online.</p>
-                <a class="gp-project-link" href="https://posterculture.in/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-              </div>
-            </article>
-
-          </div>
-        </div>
+        <% }); %>
 
         <p class="gp-portfolio-note">
           Website previews depend on the external websites allowing iframe embedding.

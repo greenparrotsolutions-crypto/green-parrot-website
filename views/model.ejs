@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= p.full_name %> — <%= types[p.profile_type] %> | Green Parrot Solutions</title>
+  <meta name="description" content="<%= p.about.slice(0, 150).replace(/\s+/g, ' ') %>">
+  <meta property="og:title" content="<%= p.full_name %> — <%= types[p.profile_type] %>">
+  <meta property="og:description" content="<%= p.about.slice(0, 150).replace(/\s+/g, ' ') %>">
+  <meta property="og:url" content="<%= url %>">
+  <% if (p.photo_url) { %><meta property="og:image" content="<%= p.photo_url %>"><% } %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/models.css">
+</head>
+<body>
+<div class="m-page">
+  <%- include('partials/header') %>
+  <main class="m-profile">
+    <div class="m-container">
+      <a class="m-back" href="/models">← All models &amp; influencers</a>
+      <div class="m-profile-grid">
+        <div class="m-photo">
+          <% if (p.photo_url) { %><img src="<%= p.photo_url %>" alt="<%= p.full_name %>"><% } else { %><div class="m-initial"><%= p.full_name.charAt(0).toUpperCase() %></div><% } %>
+        </div>
+
+        <div>
+          <div class="m-meta">
+            <span class="m-badge"><%= types[p.profile_type] %></span>
+            <% if (p.ready_to_collaborate) { %><span class="m-badge ok">Ready to collaborate</span><% } %>
+          </div>
+          <h1><%= p.full_name %></h1>
+          <p class="m-loc" style="font-size:16px">📍 Based in <%= p.city %></p>
+
+          <% if (p.followers != null) { %>
+            <div class="m-stats"><div><b><%= Number(p.followers).toLocaleString('en-IN') %></b><span>Instagram followers</span></div></div>
+          <% } %>
+
+          <div class="m-section"><h2>About</h2><div class="m-text"><%= p.about %></div></div>
+
+          <div class="m-section"><h2>Areas of interest</h2>
+            <div class="m-chips"><% p.interests.forEach(function(i) { %><span class="m-chip"><%= i %></span><% }) %></div></div>
+
+          <div class="m-section"><h2>Serviceable areas</h2>
+            <div class="m-chips"><% p.service_areas.forEach(function(a) { %><span class="m-chip"><%= a %></span><% }) %></div></div>
+
+          <% if (p.past_work) { %><div class="m-section"><h2>Past work</h2><div class="m-text"><%= p.past_work %></div></div><% } %>
+
+          <% if (p.work_links && p.work_links.length) { %>
+            <div class="m-section"><h2>Work samples</h2>
+              <ul class="m-links"><% p.work_links.forEach(function(l) { %><li><a href="<%= l %>" target="_blank" rel="nofollow noopener noreferrer ugc"><%= l %></a></li><% }) %></ul></div>
+          <% } %>
+
+          <div class="m-actions">
+            <a class="m-btn primary" href="<%= enquire %>" target="_blank" rel="noopener noreferrer">Enquire about <%= p.full_name.split(' ')[0] %> →</a>
+            <a class="m-btn ghost" href="https://instagram.com/<%= p.instagram_handle %>" target="_blank" rel="nofollow noopener noreferrer">@<%= p.instagram_handle %> on Instagram ↗</a>
+          </div>
+          <p class="m-note">Bookings are handled by Green Parrot Solutions. Contact details are kept private.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/floatingButtons') %>
+</div>
+</body>
+</html>

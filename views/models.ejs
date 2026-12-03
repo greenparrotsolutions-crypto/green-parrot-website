@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Models & Influencers | Green Parrot Solutions</title>
+  <meta name="description" content="Browse models and influencers available for brand collaborations. Search by city, service area and area of interest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/models.css">
+</head>
+<body>
+<div class="m-page">
+  <%- include('partials/header') %>
+  <main>
+    <section class="m-hero">
+      <div class="m-container">
+        <div class="m-eyebrow">Green Parrot Solutions / Talent</div>
+        <h1>Models &amp; <span>Influencers</span></h1>
+        <p class="lead">Find the right face for your brand. Search our network by city, service area and area of interest, then tell us who you'd like to work with and we'll take care of the rest.</p>
+        <a href="/join" class="m-btn ghost">Are you a model or influencer? Join us →</a>
+
+        <form class="m-search" method="GET" action="/models" role="search">
+          <div class="m-field">
+            <label for="q">Name or Instagram</label>
+            <input class="m-input" type="search" id="q" name="q" value="<%= filters.q %>" placeholder="e.g. Priya" maxlength="80">
+          </div>
+          <div class="m-field">
+            <label for="area">Serviceable area</label>
+            <input class="m-input" type="text" id="area" name="area" value="<%= filters.area %>" list="areaList" placeholder="e.g. Chennai" maxlength="40" autocomplete="off">
+            <datalist id="areaList"><% areas.forEach(function(a) { %><option value="<%= a %>"><% }) %></datalist>
+          </div>
+          <div class="m-field">
+            <label for="interest">Interested field</label>
+            <select class="m-select" id="interest" name="interest">
+              <option value="">Any field</option>
+              <% interests.forEach(function(i) { %><option value="<%= i %>" <%= filters.interest === i ? 'selected' : '' %>><%= i %></option><% }) %>
+            </select>
+          </div>
+          <div class="m-field">
+            <label for="type">Looking for</label>
+            <select class="m-select" id="type" name="type">
+              <option value="">Models &amp; influencers</option>
+              <option value="model" <%= filters.type === 'model' ? 'selected' : '' %>>Models</option>
+              <option value="influencer" <%= filters.type === 'influencer' ? 'selected' : '' %>>Influencers</option>
+            </select>
+          </div>
+          <label class="m-check"><input type="checkbox" name="ready" value="1" <%= filters.ready ? 'checked' : '' %>> Ready to collaborate</label>
+          <div class="m-search-actions">
+            <button class="m-btn primary" type="submit">Search</button>
+            <% if (filters.q || filters.area || filters.interest || filters.type || filters.ready) { %><a class="m-clear" href="/models">Clear</a><% } %>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="m-results">
+      <div class="m-container">
+        <% if (total > 0) { %>
+          <p class="m-count"><%= total %> profile<%= total === 1 ? '' : 's' %> found</p>
+          <div class="m-grid">
+            <% profiles.forEach(function(p) { %>
+              <a class="m-card" href="/models/<%= p.slug %>">
+                <div class="m-photo">
+                  <% if (p.photo_url) { %><img src="<%= p.photo_url %>" alt="<%= p.full_name %>" loading="lazy"><% } else { %><div class="m-initial"><%= p.full_name.charAt(0).toUpperCase() %></div><% } %>
+                  <div class="m-badges">
+                    <span class="m-badge"><%= types[p.profile_type] %></span>
+                    <% if (p.ready_to_collaborate) { %><span class="m-badge ok">Open to collab</span><% } %>
+                  </div>
+                </div>
+                <div class="m-body">
+                  <h3><%= p.full_name %></h3>
+                  <p class="m-loc">📍 <%= p.city %></p>
+                  <div class="m-chips">
+                    <% p.interests.slice(0, 3).forEach(function(i) { %><span class="m-chip"><%= i %></span><% }) %>
+                    <% if (p.interests.length > 3) { %><span class="m-chip">+<%= p.interests.length - 3 %></span><% } %>
+                  </div>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+
+          <% if (pages > 1) { %>
+            <nav class="m-pager" aria-label="Pages">
+              <% for (var i = 1; i <= pages; i++) { %>
+                <% if (i === page) { %><span class="on"><%= i %></span><% } else { %><a href="/models?<%= qs ? qs + '&' : '' %>page=<%= i %>"><%= i %></a><% } %>
+              <% } %>
+            </nav>
+          <% } %>
+        <% } else if (everyone === 0) { %>
+          <div class="m-empty"><h2>Our talent network is launching soon</h2><p>New profiles are added regularly. Are you a model or influencer? <a href="/join" style="color:#9be7ad">Apply to join →</a></p></div>
+        <% } else { %>
+          <div class="m-empty"><h2>No matching profiles</h2><p>Try a different city or field, or <a href="/models" style="color:#9be7ad">clear the search</a>. You can also <a href="/contact" style="color:#9be7ad">tell us what you need</a> and we'll suggest options.</p></div>
+        <% } %>
+      </div>
+    </section>
+  </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/floatingButtons') %>
+</div>
+</body>
+</html>

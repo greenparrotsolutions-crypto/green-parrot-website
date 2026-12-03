@@ -1,190 +1,29 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clients Management | Green Parrot Solutions</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 30px;
-      background: #f4f7f5;
-      font-family: Arial, sans-serif;
-      color: #18332a;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-bottom: 25px;
-    }
-
-    h1 { margin: 0 0 8px; }
-    p { color: #687b72; }
-
-    .button {
-      display: inline-block;
-      background: #16784e;
-      color: white;
-      padding: 12px 18px;
-      border-radius: 7px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .back {
-      background: #e4ece7;
-      color: #18332a;
-      margin-bottom: 20px;
-    }
-
-    .table-wrap {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 650px;
-    }
-
-    th, td {
-      padding: 15px;
-      text-align: left;
-      border-bottom: 1px solid #edf1ee;
-    }
-
-    th { color: #64756c; font-size: 13px; }
-
-    .logo {
-      width: 55px;
-      height: 45px;
-      object-fit: contain;
-      border-radius: 5px;
-    }
-
-    .status {
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      background: #e2f5e9;
-      color: #16784e;
-    }
-
-    .hidden {
-      background: #fce9e9;
-      color: #b43a3a;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 45px 15px;
-      color: #748078;
-    }
-
-    @media(max-width:600px) {
-      body { padding: 15px; }
-      .header { align-items: flex-start; }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="container">
-
-    <a href="/admin/dashboard" class="button back">
-      ← Back to Dashboard
-    </a>
-
-    <div class="header">
-      <div>
-        <h1>Our Clients</h1>
-        <p>Manage client profiles and homepage display.</p>
-      </div>
-
-      <a href="/admin/clients/new" class="button">
-        + Add New Client
-      </a>
-    </div>
-
-    <div class="table-wrap">
-      <% if (clients && clients.length > 0) { %>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Logo</th>
-              <th>Client Name</th>
-              <th>Industry</th>
-              <th>Website</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <% clients.forEach(client => { %>
-              <tr>
-                <td>
-                  <% if (client.logo_url) { %>
-                    <img
-                      src="<%= client.logo_url %>"
-                      class="logo"
-                      alt="<%= client.name %>"
-                    >
-                  <% } else { %>
-                    —
-                  <% } %>
-                </td>
-
-                <td><strong><%= client.name %></strong></td>
-                <td><%= client.industry || "—" %></td>
-
-                <td>
-                  <% if (client.website_url) { %>
-                    <a href="<%= client.website_url %>" target="_blank">
-                      Visit Website
-                    </a>
-                  <% } else { %>
-                    —
-                  <% } %>
-                </td>
-
-                <td>
-                  <% if (client.is_published) { %>
-                    <span class="status">Published</span>
-                  <% } else { %>
-                    <span class="status hidden">Hidden</span>
-                  <% } %>
-                </td>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
-
-      <% } else { %>
-        <div class="empty">
-          <h2>No clients added yet</h2>
-          <p>Click Add New Client to create your first client profile.</p>
-        </div>
-      <% } %>
-    </div>
-
-  </div>
-</body>
-</html>
+<%- include('partials/top', { title: 'Our Clients', subtitle: 'Logos shown in the "Our Clients" section of the homepage.', active: 'clients' }) %>
+<p style="margin-bottom:18px"><a href="/admin/clients/new" class="btn">+ Add New Client</a></p>
+<div class="table-wrap">
+<% if (clients && clients.length) { %>
+  <table>
+    <thead><tr><th>Logo</th><th>Client</th><th>Industry</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    <% clients.forEach(function(c) { %>
+      <tr>
+        <td><% if (c.logo_url) { %><img class="thumb" src="<%= c.logo_url %>" alt=""><% } else { %>—<% } %></td>
+        <td><strong><%= c.name %></strong>
+          <% if (c.website_url) { %><br><a class="muted" href="<%= c.website_url %>" target="_blank" rel="noopener">Visit website ↗</a><% } %></td>
+        <td><%= c.industry || '—' %></td>
+        <td><%= c.display_order == null ? 0 : c.display_order %></td>
+        <td><span class="badge <%= c.is_published ? '' : 'off' %>"><%= c.is_published ? 'Published' : 'Hidden' %></span></td>
+        <td>
+          <a class="btn light sm" href="/admin/clients/<%= c.id %>/edit">Edit</a>
+          <form class="inline" method="POST" action="/admin/clients/<%= c.id %>/toggle"><button class="btn light sm"><%= c.is_published ? 'Hide' : 'Publish' %></button></form>
+          <form class="inline" method="POST" action="/admin/clients/<%= c.id %>/delete" onsubmit="return confirm('Delete this client permanently?')"><button class="btn danger sm">Delete</button></form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+<% } else { %>
+  <div class="empty"><h2>No clients added yet</h2><p>Click “Add New Client” to create your first client profile.</p></div>
+<% } %>
+</div>
+<%- include('partials/bottom') %>

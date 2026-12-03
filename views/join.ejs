@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Our Models & Influencers Network | Green Parrot Solutions</title>
+  <meta name="description" content="Apply to join the Green Parrot Solutions network of models and influencers and get discovered for brand collaborations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/models.css">
+</head>
+<body>
+<div class="m-page">
+  <%- include('partials/header') %>
+  <main>
+    <section class="m-hero" style="padding-bottom:50px">
+      <div class="m-container">
+        <div class="m-eyebrow">Green Parrot Solutions / Join the network</div>
+        <h1>Get discovered by <span>brands</span></h1>
+        <p class="lead">Fill in your details once and your profile can be shown to brands looking for models and influencers. It takes about 5 minutes.</p>
+      </div>
+    </section>
+
+    <section class="m-form-wrap">
+      <div class="m-container" style="max-width:860px">
+
+        <div id="success" class="m-card-form m-success">
+          <h2>Thank you! 🎉</h2>
+          <p>Your application has been received. Our team will review your profile and, once approved, it will appear on our Models &amp; Influencers page. We'll contact you on WhatsApp if a brand is interested.</p>
+          <a class="m-btn primary" href="/models">Browse the network</a>
+        </div>
+
+        <form id="joinForm" novalidate>
+          <div class="hp-field" aria-hidden="true"><label>Leave this field empty <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="m-privacy"><span>🔒</span><div><strong>Your phone number stays private.</strong> It is visible only to the Green Parrot team so we can contact you. It is never shown on the website.</div></div>
+
+          <div id="errors" class="m-errors" role="alert"></div>
+
+          <div class="m-card-form">
+            <h2>About you</h2><p class="sub">This is what brands will see.</p>
+
+            <div class="m-fld">
+              <span class="m-label">I am a *</span>
+              <div class="m-pills">
+                <% Object.keys(types).forEach(function(k, idx) { %>
+                  <label class="m-pill"><input type="radio" name="profile_type" value="<%= k %>" <%= idx === 1 ? 'checked' : '' %>><span><%= types[k] %></span></label>
+                <% }) %>
+              </div>
+            </div>
+
+            <div class="m-row">
+              <div class="m-fld"><label class="m-label" for="full_name">Full name *</label>
+                <input class="m-input" id="full_name" name="full_name" maxlength="100" autocomplete="name" required></div>
+              <div class="m-fld"><label class="m-label" for="city">Your city *</label>
+                <input class="m-input" id="city" name="city" maxlength="60" autocomplete="address-level2" placeholder="e.g. Chennai" required></div>
+            </div>
+
+            <div class="m-fld">
+              <label class="m-label" for="service_areas">Areas where you can work</label>
+              <input class="m-input" id="service_areas" name="service_areas" placeholder="e.g. Chennai, Bangalore, Coimbatore">
+              <div class="m-hint">Separate with commas. Cities you can travel to or shoot in. Leave blank to use your city only.</div>
+            </div>
+
+            <div class="m-fld">
+              <span class="m-label">Areas of interest * <span style="text-transform:none;letter-spacing:0;font-weight:400">(choose up to 8)</span></span>
+              <div class="m-pills" id="interests">
+                <% interests.forEach(function(i) { %>
+                  <label class="m-pill"><input type="checkbox" name="interests" value="<%= i %>"><span><%= i %></span></label>
+                <% }) %>
+              </div>
+            </div>
+
+            <div class="m-fld">
+              <label class="m-label" for="about">About you *</label>
+              <textarea class="m-textarea" id="about" name="about" maxlength="1500" placeholder="Tell brands who you are, your style and the kind of content you create." required></textarea>
+            </div>
+
+            <div class="m-fld">
+              <span class="m-label">Your photo *</span>
+              <div class="m-upload">
+                <div class="m-preview" id="preview">No photo yet</div>
+                <div>
+                  <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" style="color:#cfdcd4">
+                  <div class="m-hint">A clear, recent portrait works best. JPG, PNG or WebP. We resize it automatically.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-card-form">
+            <h2>Social &amp; work</h2><p class="sub">Help brands see your reach and past collaborations.</p>
+            <div class="m-row">
+              <div class="m-fld"><label class="m-label" for="instagram_handle">Instagram username *</label>
+                <input class="m-input" id="instagram_handle" name="instagram_handle" placeholder="@yourname" maxlength="80" required></div>
+              <div class="m-fld"><label class="m-label" for="followers">Instagram followers (approx.)</label>
+                <input class="m-input" id="followers" name="followers" inputmode="numeric" placeholder="e.g. 25000"></div>
+            </div>
+            <div class="m-fld"><label class="m-label" for="past_work">Past work</label>
+              <textarea class="m-textarea" id="past_work" name="past_work" maxlength="1500" placeholder="Brands you've worked with, campaigns, shoots, shows…"></textarea></div>
+            <div class="m-fld"><label class="m-label" for="work_links">Links to your work (optional)</label>
+              <textarea class="m-textarea" id="work_links" name="work_links" style="min-height:80px" placeholder="One link per line, up to 5 (Instagram reels, YouTube, Google Drive…)"></textarea></div>
+            <div class="m-fld">
+              <span class="m-label">Are you ready to collaborate with brands? *</span>
+              <div class="m-pills">
+                <label class="m-pill"><input type="radio" name="ready_to_collaborate" value="yes" checked><span>Yes, ready now</span></label>
+                <label class="m-pill"><input type="radio" name="ready_to_collaborate" value="no"><span>Not right now</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-card-form">
+            <h2>Contact &amp; consent</h2><p class="sub">Only our team can see your phone number.</p>
+            <div class="m-fld"><label class="m-label" for="phone">Phone / WhatsApp number *</label>
+              <input class="m-input" id="phone" name="phone" type="tel" placeholder="+91 98765 43210" maxlength="30" autocomplete="tel" required></div>
+            <label class="m-check" style="align-items:flex-start"><input type="checkbox" name="is_adult" style="margin-top:3px"> <span>I confirm that I am 18 years of age or older. *</span></label>
+            <label class="m-check" style="align-items:flex-start"><input type="checkbox" name="consent_public" style="margin-top:3px"> <span>I agree that my photo, name, city, Instagram username and the details above (not my phone number) may be shown publicly on the Green Parrot Solutions website, and that Green Parrot may contact me about collaborations. I can ask to have my profile removed at any time. *</span></label>
+            <button class="m-btn primary" type="submit" id="submitBtn" style="margin-top:10px">Submit my profile</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/floatingButtons') %>
+</div>
+<script src="/js/join.js"></script>
+</body>
+</html>
