@@ -4,6 +4,7 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const nodemailer = require("nodemailer");
+const { supabaseRequest } = require("./supabase");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,17 +17,11 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ---- Body parsing ----
-app.use(express.json({ limit: "6mb" })); // 6 MB so admin image uploads work
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // ---- Admin backend ----
-// If Supabase is misconfigured, only /admin is affected; the public site stays online.
-try {
-  const adminRoutes = require("./admin");
-  app.use("/admin", adminRoutes);
-} catch (err) {
-  console.error("Admin routes disabled:", err.message);
-  app.use("/admin", (req, res) => res.status(503).sendFile(path.join(__dirname, "public", "backup.html")));
-}
+const adminRoutes = require("./admin");
+app.use("/admin", adminRoutes);
 
 // ---- Lead storage (JSON file) ----
 // See README.md for the important Vercel persistence caveat.
@@ -79,8 +74,48 @@ async function sendLeadEmail(lead) {
 }
 
 // ---- Routes ----
-app.get("/", (req, res) => {
-  res.render("index");
+// ---- Dynamic Homepage Data ----
+
+async function getPublishedRecords(table) {
+  try {
+    return await supabaseRequest(
+      `/rest/v1/${table}?select=*&is_published=eq.true&order=display_order.asc`,
+      { method: "GET" }
+    );
+  } catch (error) {
+    console.error(`Failed to load ${table}:`, error.message);
+    return [];
+  }
+}
+
+// ---- Homepage ----
+
+app.get("/", async (req, res) => {
+  try {
+    const [clients, projects, influencers, services] = await Promise.all([
+      getPublishedRecords("clients"),
+      getPublishedRecords("portfolio_projects"),
+      getPublishedRecords("influencers"),
+      getPublishedRecords("services")
+    ]);
+
+    res.render("index", {
+      clients,
+      projects,
+      influencers,
+      services
+    });
+
+  } catch (error) {
+    console.error("Homepage error:", error.message);
+
+    res.render("index", {
+      clients: [],
+      projects: [],
+      influencers: [],
+      services: []
+    });
+  }
 });
 
 app.get("/about", (req, res) => {
@@ -449,19 +484,9 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
-// ---- Backup page for unexpected server errors ----
-app.get("/backup", (req, res) => res.sendFile(path.join(__dirname, "public", "backup.html")));
-
 // ---- 404 ----
 app.use((req, res) => {
   res.status(404).send("Page not found.");
-});
-
-// ---- Error handler: show the backup page instead of a blank 500 ----
-app.use((err, req, res, next) => {
-  console.error("Unhandled error:", err.message);
-  if (res.headersSent) return next(err);
-  res.status(500).sendFile(path.join(__dirname, "public", "backup.html"));
 });
 
 app.listen(PORT, () => {
